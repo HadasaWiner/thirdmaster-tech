@@ -108,134 +108,130 @@ h2 em{font-style:normal;color:var(--accent)}
 .cx li:nth-child(2){transition-delay:.15s}.cx li:nth-child(3){transition-delay:.3s}.cx li:nth-child(4){transition-delay:.45s}
 .ch-close{margin-top:clamp(24px,4.4vh,56px);border-top:2px solid var(--ink);padding-top:clamp(14px,2.4vh,24px);max-width:none}
 
-/* ---------- Operating model: two models ---------- */
-.models{margin-top:clamp(22px,3.6vh,44px);display:grid;gap:clamp(14px,2.2vh,22px)}
-.model{border:1px solid var(--line);background:var(--white);padding:clamp(14px,2.2vh,22px) 22px}
-.model.ours{border:1.5px solid var(--ink)}
-.model-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:clamp(10px,1.6vh,14px)}
-.model-h b{font-size:18px;font-weight:800}
-.model-h span{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);direction:ltr}
-.lanes{display:grid;grid-template-columns:96px repeat(3,minmax(0,1fr)) 170px;gap:6px 0;align-items:stretch}
-.lanes .who{font-size:13px;font-weight:800;align-self:center;color:var(--muted)}
-.cell{min-height:44px;display:flex;align-items:center;padding:8px 14px;font-size:14.5px;font-weight:600;line-height:1.35}
-.cell.gap{position:relative}
-.cell.gap:after{content:"";position:absolute;right:8px;left:8px;top:50%;border-top:1.5px dashed #c9c6bb}
-.cell.h{background:var(--paper);border:1px solid var(--line)}
-.cell.a{background:#e7e8e3;border:1px solid #cfd1ca;color:#3e423d}
-.cell.span{grid-column:span 3}
-.cell.H{background:var(--ink);color:#fff;justify-content:space-between;gap:10px}
-.cell.H i{display:flex;gap:clamp(30px,5vw,90px);margin-inline-start:auto}
-.cell.H i em{width:12px;height:12px;transform:rotate(45deg);background:var(--accent);display:block}
-.cell.A{background:var(--tint);border:1px solid #ffc9b8;color:var(--accent-ink)}
-.out{grid-row:span 2;margin-right:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:800;padding:10px;border:1px solid var(--line);color:var(--muted)}
-.ours .out{background:var(--green);border-color:#a9c98d;color:var(--green-ink)}
-.lanes .cell{opacity:0;transition:opacity .5s}
-.in .lanes .cell{opacity:1}
-.in .lanes .cell:nth-of-type(3){transition-delay:.2s}
-.model-note{margin-top:clamp(16px,2.6vh,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
-.model-note p:first-child{font-size:clamp(18px,1.5vw,23px);font-weight:800;line-height:1.4;letter-spacing:-.02em}
-.model-note p:last-child{font-size:15px;color:var(--muted);line-height:1.65}
+/* ---------- Pain points → solutions ---------- */
+.pain-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,72px);align-items:end}
+.pain-head .lead{font-size:clamp(15px,1.1vw,17px);line-height:1.65}
+.pain-head h2{max-width:none}
+.pain-head .lead+.lead{margin-top:10px}
+.pv{margin-top:0;border-top:2px solid var(--ink)}
+.pv-h,.pv li{display:grid;grid-template-columns:40px minmax(0,1.15fr) 40px minmax(0,1fr);align-items:center}
+.pv-h{margin-top:clamp(14px,2.6vh,32px);padding:8px 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.pv-h span:last-child{color:var(--accent-ink)}
+.pv li{border-top:1px solid var(--line);padding:clamp(6px,1vh,10px) 0;opacity:0;transform:translateY(6px);transition:all .5s var(--ease)}
+.pv.in li{opacity:1;transform:none}
+.pv li:nth-child(2){transition-delay:.08s}.pv li:nth-child(3){transition-delay:.16s}.pv li:nth-child(4){transition-delay:.24s}.pv li:nth-child(5){transition-delay:.32s}.pv li:nth-child(6){transition-delay:.4s}
+.pv .n{font-size:12.5px;font-weight:800;color:var(--accent);direction:ltr;text-align:right}
+.pv .p b{display:block;font-size:clamp(16px,1.25vw,18.5px);font-weight:800;line-height:1.3}
+.pv .p>span{display:block;font-size:14px;color:var(--muted);line-height:1.5;margin-top:2px}
+.pv .arr{text-align:center;color:#b9bcb3;font-size:20px;font-weight:700}
+.pv .s{background:var(--white);border:1px solid var(--line);border-right:3px solid var(--accent);padding:clamp(7px,1.1vh,10px) 16px;font-size:clamp(14.5px,1.1vw,16px);font-weight:600;line-height:1.5}
+.pain-close{margin-top:clamp(16px,3vh,36px)}
 
-/* ---------- Operating model: lifecycle ---------- */
-.lifecycle{margin-top:clamp(24px,4vh,52px);display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr);align-items:stretch}
-.role{border-top:2px solid var(--ink);padding-top:clamp(12px,2vh,20px);display:flex;flex-direction:column;opacity:0;transform:translateY(10px);transition:all .6s var(--ease)}
-.role small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted);direction:ltr;text-align:right}
-.role h3{font-size:clamp(20px,1.7vw,26px);font-weight:800;letter-spacing:-.025em;margin:6px 0 8px;line-height:1.2}
-.role h3 span{color:var(--accent)}
-.role p{font-size:15px;color:#4a4f48;line-height:1.6;flex:1}
-.duo{margin-top:clamp(12px,2vh,18px);border:1px solid var(--line);background:var(--white)}
-.duo div{display:grid;grid-template-columns:12px 1fr;gap:10px;align-items:baseline;padding:8px 12px;font-size:13px;line-height:1.4}
-.duo div+div{border-top:1px solid var(--line)}
-.duo i{width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateY(1px)}
-.duo div+div i{background:transparent;border:2px solid var(--accent)}
-.duo b{font-weight:800}
-.handoff{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;transition:opacity .6s}
-.handoff span{font-size:11.5px;font-weight:700;color:var(--accent-ink);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
-.handoff i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-style:normal;font-weight:800;font-size:14px}
-.in .role,.in .handoff{opacity:1;transform:none}
-.lifecycle>:nth-child(2){transition-delay:.25s}.lifecycle>:nth-child(3){transition-delay:.4s}.lifecycle>:nth-child(4){transition-delay:.65s}.lifecycle>:nth-child(5){transition-delay:.8s}.lifecycle>:nth-child(6){transition-delay:1.05s}.lifecycle>:nth-child(7){transition-delay:1.2s}
-.lc-close{margin-top:clamp(22px,4vh,48px);display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
-.lc-close p:last-child{font-size:14px;color:var(--muted);max-width:44ch}
+/* ---------- SDD: the methodological foundation ---------- */
+.sdd-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}
+.spec-sub{display:block;margin-top:14px;font-size:clamp(13px,1vw,15px);font-weight:800;letter-spacing:.26em;color:var(--accent-ink);direction:ltr;text-align:right}
+.sdd-head .lead{font-size:clamp(16px,1.2vw,19px)}
+.sdd-head .lead+.lead{margin-top:10px}
+.pivot{margin-top:clamp(12px,2vh,20px);border-right:3px solid var(--accent);padding-right:16px}
+.pivot b{display:block;font-size:clamp(19px,1.6vw,24px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.pivot p{font-size:15.5px;color:#4a4f48;line-height:1.65}
+.pivot p+p{margin-top:6px}
+.think{margin-top:clamp(20px,3.6vh,44px)}
+.think-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.think-cap b{font-size:13px;font-weight:800;letter-spacing:.04em}
+.think-cap span{font-size:12.5px;color:var(--muted);font-weight:600}
+.back{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr);align-items:stretch}
+.bn{border-top:2px solid var(--ink);background:var(--white);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(10px,1.8vh,16px) 14px;opacity:0;transform:translateY(8px);transition:all .55s var(--ease)}
+.bn small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);direction:ltr;text-align:right;margin-bottom:4px}
+.bn h3{font-size:clamp(15.5px,1.2vw,18px);font-weight:800;line-height:1.25;margin-bottom:5px}
+.bn p{font-size:13px;color:#4a4f48;line-height:1.5}
+.bn.v{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bn.v small{color:#ffb39a}.bn.v p{color:var(--on-dark)}
+.bn.end{border-top-color:var(--accent);background:var(--tint)}
+.bn .later{display:block;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--accent-ink)}
+.bq{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 10px;opacity:0;transition:opacity .55s}
+.bq span{font-size:12px;line-height:1.45;color:var(--muted);font-weight:600;text-align:center}
+.bq i{height:1.5px;background:var(--accent);position:relative;display:block}
+.bq i:after{content:"";position:absolute;left:-1px;top:-4px;border:4.5px solid transparent;border-right:7px solid var(--accent);border-left:0}
+.think.in .bn,.think.in .bq{opacity:1;transform:none}
+.back>:nth-child(2){transition-delay:.2s}.back>:nth-child(3){transition-delay:.35s}.back>:nth-child(4){transition-delay:.55s}.back>:nth-child(5){transition-delay:.7s}.back>:nth-child(6){transition-delay:.9s}.back>:nth-child(7){transition-delay:1.05s}.back>:nth-child(8){transition-delay:1.25s}.back>:nth-child(9){transition-delay:1.4s}
 
-/* ---------- The third master: three partners ---------- */
-.master{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,88px);align-items:center}
-.master .lead{margin-top:22px}
-.partners{margin-top:26px;border-top:1px solid var(--line)}
-.partners li{display:grid;grid-template-columns:22px 130px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 8px;border-bottom:1px solid var(--line);cursor:default;transition:background .25s}
-.partners li b{font-size:18px;font-weight:800}
-.partners li span{color:#4a4f48;font-size:15.5px}
-.partners li.on{background:var(--white)}
-.sw{width:14px;height:14px;border-radius:50%;display:block;transform:translateY(2px)}
-.sw.s0{background:var(--ink)}.sw.s1{background:var(--ai)}.sw.s2{background:var(--accent)}
-.master-close{margin-top:22px;font-size:clamp(19px,1.6vw,25px);font-weight:800;letter-spacing:-.02em}
-.ring svg{width:100%;height:auto;display:block;max-width:540px;margin-inline:auto 0}
-.seg{transition:transform 1.3s var(--ease),opacity .4s}
-.seg path.arc{fill:none;stroke-width:44;transition:stroke-width .3s}
-.seg.on path.arc{stroke-width:54}
-.ring.dim .seg:not(.on){opacity:.35}
-.ring .lbl{font-size:17px;font-weight:800}
-.ring .lbl-en{font-size:11px;font-weight:700;letter-spacing:.16em;fill:var(--muted)}
+/* ---------- SDD in practice: the development lifecycle ---------- */
+.lc-grid{--cols:minmax(0,.62fr) 34px minmax(0,1fr) 34px minmax(0,1.12fr) 34px minmax(0,1fr) 34px minmax(0,1fr);margin-top:clamp(22px,4vh,48px)}
+.zones,.flow2,.shared{display:grid;grid-template-columns:var(--cols)}
+.zones{margin-bottom:12px}
+.zones span{font-size:11.5px;font-weight:800;letter-spacing:.06em;padding-top:8px;border-top:2px solid #c9c6bb;color:var(--muted)}
+.zones .zb{grid-column:1 / 4}.zones .zt{grid-column:5 / 10;border-color:var(--ink);color:var(--ink)}
+.flow2{align-items:stretch}
+.need{display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed #b9bcb3;border-radius:60px;font-size:15px;font-weight:800;padding:12px}
+.st{border:1px solid var(--line);background:var(--white);padding:clamp(12px,2vh,18px) 14px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(8px);transition:all .55s var(--ease)}
+.st small{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);direction:ltr;text-align:right}
+.st h3{font-size:clamp(16px,1.3vw,19px);font-weight:800;line-height:1.25}
+.who2{display:flex;flex-wrap:wrap;gap:4px}
+.who2 i{font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border:1px solid var(--line);background:var(--paper)}
+.who2 i:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.who2 i.en{direction:ltr}
+.st .out2{margin-top:auto;font-size:13px;line-height:1.5;color:#4a4f48;border-top:1px solid var(--line);padding-top:8px}
+.st .out2 b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--green-ink)}
+.st.spec{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 0 0 4px var(--tint),0 0 0 5px var(--accent)}
+.st.spec small{color:#ffb39a}
+.st.spec .who2 i{background:#2c312e;border-color:#4a514c;color:#fff}
+.st.spec .who2 i:first-child{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.st.spec .out2{color:var(--on-dark);border-color:#3a403c}
+.st.spec .out2 b{color:#b9dca4}
+.ho{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--accent);font-weight:800;opacity:0;transition:opacity .5s}
+.ho small{font-size:9.5px;letter-spacing:.06em;color:var(--green-ink);writing-mode:vertical-rl;transform:rotate(180deg)}
+.lc-grid.in .st,.lc-grid.in .ho{opacity:1;transform:none}
+.flow2>:nth-child(3){transition-delay:.15s}.flow2>:nth-child(4){transition-delay:.3s}.flow2>:nth-child(5){transition-delay:.45s}.flow2>:nth-child(6){transition-delay:.6s}.flow2>:nth-child(7){transition-delay:.75s}.flow2>:nth-child(8){transition-delay:.9s}.flow2>:nth-child(9){transition-delay:1.05s}
+.shared{margin-top:12px}
+.shared span{grid-column:5 / 10;border-top:2px solid var(--accent);padding-top:6px;font-size:12.5px;font-weight:700;color:var(--accent-ink);text-align:center}
+.princ{margin-top:clamp(16px,3vh,32px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.princ li{font-size:14px;line-height:1.55;color:#4a4f48;padding-top:10px;border-top:1px solid var(--line)}
+.princ li b{color:var(--ink)}
+.sdd-close{margin-top:clamp(16px,3vh,34px)}
 
-/* ---------- Methodology ---------- */
-.mt-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:clamp(24px,4vh,52px)}
-.mt-head .lead b{color:var(--ink)}
-.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
-.stage{padding:clamp(16px,2.6vh,28px) clamp(14px,1.4vw,24px) clamp(16px,2.6vh,28px) 0;position:relative}
-.stage+.stage{border-right:1px solid var(--line);padding-right:clamp(14px,1.4vw,24px)}
-.stage .n{display:flex;align-items:baseline;gap:10px;direction:ltr;justify-content:flex-end}
-.stage .n b{font-size:clamp(38px,3.6vw,58px);font-weight:900;letter-spacing:-.05em;line-height:1;color:#c9c6bb;transition:color .3s}
-.stage .n small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
-.stage h3{font-size:clamp(19px,1.6vw,24px);font-weight:800;letter-spacing:-.02em;margin:14px 0 8px}
-.stage p{font-size:15.5px;color:#4a4f48;line-height:1.65}
-.stage:hover .n b,.stage:focus-within .n b{color:var(--accent)}
-.stage.lev{background:var(--white)}
-.stage.lev .n b{color:var(--ink)}
-.mt-foot{margin-top:clamp(20px,3.4vh,40px);font-size:15px;color:var(--muted)}
-.mt-foot a{color:var(--accent-ink);font-weight:700}
+/* ---------- Technology fit ---------- */
+.tech-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:end}
+.techs{margin-top:clamp(24px,4.4vh,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.techs li{padding:clamp(16px,3vh,30px) clamp(14px,1.6vw,26px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .6s}
+.techs li:not(:nth-child(3n+1)){border-right:1px solid var(--line)}
+.techs li:nth-child(3n+1){padding-right:0}
+.techs b{display:block;font-size:clamp(20px,1.8vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.2;direction:ltr;text-align:right}
+.techs span{display:block;margin-top:6px;font-size:14.5px;color:var(--muted);font-weight:600}
+.techs.in li{opacity:1}
+.techs li:nth-child(2){transition-delay:.1s}.techs li:nth-child(3){transition-delay:.2s}.techs li:nth-child(4){transition-delay:.3s}.techs li:nth-child(5){transition-delay:.4s}.techs li:nth-child(6){transition-delay:.5s}
+.tech-note{margin-top:14px;font-size:13px;color:var(--muted)}
 
-/* ---------- Leverage: three sources converge ---------- */
-.conv{margin-top:clamp(26px,4.4vh,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,.55fr) minmax(0,.8fr);align-items:center}
-.src{display:grid;gap:12px}
-.src li{border:1px solid var(--line);background:var(--white);padding:clamp(12px,2vh,18px) 20px;opacity:0;transform:translateX(10px);transition:all .6s var(--ease)}
-.src li small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
-.src li b{font-size:clamp(16px,1.3vw,19px);font-weight:800;line-height:1.35}
-.src li.ours{border-color:var(--ink)}
-.src li.ours small{color:var(--accent)}
-.vend{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.6}
-.vend span{font-weight:700;letter-spacing:.06em;color:#4a4f48}
-.conv svg{width:100%;height:100%;min-height:220px;display:block}
-.conv path{fill:none;stroke:#b9bcb3;stroke-width:1.6;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.2s var(--ease)}
-.conv path.o{stroke:var(--accent)}
-.res{background:var(--ink);color:#fff;padding:clamp(22px,3.6vh,36px) 26px;opacity:0;transform:scale(.96);transition:all .7s var(--ease) .9s}
-.res small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffb39a;margin-bottom:10px;direction:ltr;text-align:right}
-.res b{font-size:clamp(22px,2vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
-.in .src li,.in .res{opacity:1;transform:none}
-.conv.in path{stroke-dashoffset:0}
-.src li:nth-child(2){transition-delay:.15s}.src li:nth-child(3){transition-delay:.3s}
+/* ---------- Microsoft Dynamics 365 example ---------- */
+.dyn-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.dyn{margin-top:clamp(20px,3.6vh,44px);display:grid;grid-template-columns:minmax(0,.85fr) 56px minmax(0,1.15fr);align-items:stretch}
+.dyn h3{font-size:12px;font-weight:800;letter-spacing:.12em;color:#9aa39b;margin-bottom:12px}
+.ex-list{border-top:1px solid var(--line-dark)}
+.ex-list li{display:flex;align-items:center;gap:10px;padding:clamp(7px,1.2vh,10px) 0;border-bottom:1px solid var(--line-dark);font-size:15.5px;font-weight:700;direction:ltr;justify-content:flex-end}
+.ex-list li:after{content:"";width:7px;height:7px;background:#7b847c;flex-shrink:0}
+.repo{display:inline-block;margin-top:12px;font-size:13.5px;color:#ffb39a;font-weight:700;text-decoration:underline;text-underline-offset:4px;direction:ltr}
+.plus{display:grid;place-items:center;font-size:30px;font-weight:300;color:var(--accent)}
+.add-list{border-top:1px solid var(--line-dark);display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.add-list li{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:clamp(8px,1.4vh,12px) 0;border-bottom:1px solid var(--line-dark);font-size:15px;line-height:1.5;color:#eef1ec}
+.add-list li:before{content:"+";color:var(--accent);font-weight:900}
+.dyn-res{margin-top:clamp(16px,3vh,30px);display:flex;gap:18px;align-items:center;background:#262b28;border:1px solid var(--line-dark);border-right:3px solid var(--accent);padding:clamp(12px,2vh,18px) 22px;flex-wrap:wrap}
+.dyn-res small{font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffb39a}
+.dyn-res b{font-size:clamp(17px,1.4vw,21px);font-weight:800}
+.dyn-close{margin-top:clamp(16px,3vh,34px)}
+.dark .illus{color:#ffb39a}
 
-/* ---------- Case study (SDD) ---------- */
-.case-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
-.flow{margin-top:clamp(22px,4vh,48px)}
-.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 0;margin-bottom:clamp(12px,2vh,18px)}
-.phases span{font-size:11px;font-weight:800;letter-spacing:.14em;direction:ltr;text-align:right;color:#9aa39b;border-top:2px solid #4a514c;padding-top:8px;margin-left:10px}
-.phases span b{display:block;font-size:13px;letter-spacing:0;color:#fff;margin-top:2px;font-weight:700;direction:rtl}
-.phases .v{grid-column:span 1;border-color:var(--accent);color:#ffb39a}
-.phases .m{grid-column:span 2}.phases .a{grid-column:span 2}.phases .p{grid-column:span 1}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
-.steps:before{content:"";position:absolute;top:17px;right:17px;left:17px;height:2px;background:#3a403c}
-.steps .bar{position:absolute;top:17px;right:17px;height:2px;background:var(--accent);width:0;transition:width 2.4s var(--ease)}
-.in .steps .bar{width:calc(100% - 34px)}
-.steps li{position:relative;padding-left:16px;opacity:.25;transition:opacity .5s}
-.in .steps li{opacity:1}
-.steps li:nth-child(3){transition-delay:.4s}.steps li:nth-child(4){transition-delay:.8s}.steps li:nth-child(5){transition-delay:1.2s}.steps li:nth-child(6){transition-delay:1.6s}.steps li:nth-child(7){transition-delay:2s}
-.steps i{width:36px;height:36px;border-radius:50%;background:var(--dark);border:1.6px solid #7b847c;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#c3cac3;position:relative;z-index:1;direction:ltr}
-.steps li:nth-child(2) i{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.steps h3{font-size:clamp(16px,1.3vw,19px);font-weight:800;margin:12px 0 6px;line-height:1.3}
-.steps p{font-size:14px;color:var(--on-dark);line-height:1.6}
-.results{margin-top:clamp(22px,4vh,48px);border-top:1px solid var(--line-dark);padding-top:clamp(14px,2.4vh,22px);display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:18px;align-items:start}
-.results>span{font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffb39a;direction:ltr;padding-top:3px}
-.results li{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:15.5px;font-weight:700;line-height:1.4}
-.results li:before{content:"✓";color:var(--accent);font-weight:900}
+/* ---------- Case study (what was implemented) ---------- */
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,88px);align-items:center}
+.case .lead{margin-top:20px}
+.did{margin-top:clamp(18px,3vh,30px);border-top:1px solid var(--line-dark);counter-reset:d}
+.did li{counter-increment:d;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:baseline;padding:clamp(9px,1.6vh,14px) 0;border-bottom:1px solid var(--line-dark);font-size:16.5px;font-weight:600}
+.did li:before{content:"0" counter(d);font-size:12px;font-weight:800;color:var(--accent);direction:ltr}
+.res-box{border-top:3px solid var(--accent);background:#262b28;color:#fff;padding:clamp(18px,3vh,30px) clamp(18px,2vw,28px)}
+.res-box small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffb39a;margin-bottom:12px}
+.res-box li{display:grid;grid-template-columns:24px 1fr;gap:6px;padding:clamp(8px,1.4vh,12px) 0;font-size:clamp(17px,1.4vw,20px);font-weight:800;line-height:1.35}
+.res-box li+li{border-top:1px solid var(--line-dark)}
+.res-box li:before{content:"✓";color:var(--accent)}
+
 
 /* ---------- Application areas ---------- */
 .ap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,88px);align-items:start;margin-top:clamp(18px,3vh,36px)}
@@ -251,51 +247,6 @@ h2 em{font-style:normal;color:var(--accent)}
 .areas p{font-size:15.5px;color:#4a4f48;line-height:1.6}
 .areas a{color:var(--accent-ink);font-weight:700;white-space:nowrap}
 
-/* ---------- Dynamics 365 illustration (stand-alone component) ---------- */
-.ia-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(14px,2.4vh,26px)}
-.ia-head h2{max-width:22ch}
-.joins{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(12px,2vh,20px);align-items:center}
-.joins>span{font-size:12px;font-weight:800;color:#9aa39b;margin-left:6px}
-.joins li{font-size:13px;font-weight:600;color:#dfe4de;border:1px solid #4a514c;padding:5px 12px;border-radius:30px}
-.joins li:first-child{border-color:var(--accent);color:#fff}
-.ia{border:1px solid var(--line-dark);background:#20241f}
-.ia-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line-dark);flex-wrap:wrap}
-.ia-top b{font-size:15px}
-.ia-top b small{display:block;font-size:12px;font-weight:600;color:#9aa39b}
-.ia-top .illus{color:#ffb39a}
-.lc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;border-bottom:1px solid var(--line-dark)}
-.lc:before{content:"";position:absolute;top:31px;right:7%;left:7%;height:2px;background:#3a403c}
-.lc .fill{position:absolute;top:31px;right:7%;height:2px;background:var(--accent);width:0;transition:width .5s var(--ease)}
-.lc button{position:relative;background:none;border:0;padding:16px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#9aa39b;text-align:center}
-.lc .d{width:30px;height:30px;border-radius:50%;background:#20241f;border:1.6px solid #5a625c;display:grid;place-items:center;font-size:12px;font-weight:800;direction:ltr;position:relative;z-index:1;transition:all .3s}
-.lc b{font-size:13px;font-weight:700;line-height:1.3}
-.lc button.past{color:#dfe4de}.lc button.past .d{border-color:var(--accent);color:var(--accent)}
-.lc button[aria-selected="true"]{color:#fff}.lc button[aria-selected="true"] .d{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.lc button.sdd .d:after{content:"SDD";position:absolute;top:-16px;font-size:9px;font-weight:800;letter-spacing:.1em;color:#ffb39a}
-.ia-body{padding:clamp(14px,2.2vh,24px) clamp(18px,2vw,28px)}
-.ia-title{display:flex;align-items:baseline;gap:14px;margin-bottom:clamp(10px,1.8vh,18px);flex-wrap:wrap}
-.ia-title small{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent);direction:ltr}
-.ia-title h3{font-size:clamp(21px,1.8vw,28px);font-weight:800;letter-spacing:-.02em}
-.ia-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-dark);animation:pop .4s var(--ease) both}
-.ia-cols div{padding:14px 18px 16px 0}
-.ia-cols div+div{border-right:1px solid var(--line-dark);padding-right:18px}
-.ia-cols span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#9aa39b;margin-bottom:8px}
-.ia-cols div:nth-child(2) span{color:#ffb39a}
-.ia-cols div:nth-child(3) span{color:#b9dca4}
-.ia-cols p{font-size:16px;line-height:1.65;color:#eef1ec}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ia-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;border-top:1px solid var(--line-dark);flex-wrap:wrap}
-.ia-out{font-size:14px;color:#dfe4de}
-.ia-out b{color:#fff}
-.ia-out:before{content:"התוצר: ";color:#9aa39b;font-weight:700}
-.trace{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.trace i{font-style:normal;font-size:11.5px;padding:3px 8px;border:1px solid #4a514c;color:#c3cac3}
-.trace i.cur{border-color:var(--accent);color:#fff}
-.ia-ctrl{display:flex;gap:8px}
-.ia-ctrl button{border:1px solid #4a514c;background:none;color:#fff;padding:9px 16px;font-size:13.5px;font-weight:700}
-.ia-ctrl button.pri{background:#fff;color:var(--ink);border-color:#fff}
-.ia-ctrl button:disabled{opacity:.3;cursor:default}
-
 /* ---------- Experience ---------- */
 .pillars{margin-top:clamp(26px,4.4vh,56px);display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
 .pillar{padding:clamp(18px,3vh,32px) 0 clamp(18px,3vh,32px) clamp(20px,3vw,48px)}
@@ -304,15 +255,6 @@ h2 em{font-style:normal;color:var(--accent)}
 .pillar h3{font-size:clamp(22px,2vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:10px 0 12px}
 .pillar p{font-size:16.5px;color:#4a4f48;line-height:1.7;max-width:46ch}
 .ex-close{margin-top:clamp(22px,4vh,48px);border-right:3px solid var(--accent);padding-right:18px}
-
-/* ---------- Services ---------- */
-.svc{margin-top:clamp(24px,4vh,52px);border-top:2px solid var(--ink)}
-.svc-row{display:grid;grid-template-columns:180px minmax(0,.8fr) minmax(0,1.3fr);gap:24px;align-items:baseline;padding:clamp(16px,2.6vh,28px) 0;border-bottom:1px solid var(--line);transition:background .25s}
-.svc-row:hover{background:var(--white)}
-.svc-row .i{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.12em;direction:ltr;text-align:right}
-.svc-row h3{font-size:clamp(20px,1.8vw,28px);font-weight:800;letter-spacing:-.025em;line-height:1.2}
-.svc-row p{font-size:16px;color:#4a4f48;line-height:1.65}
-.svc-close{margin-top:clamp(22px,3.6vh,44px);font-size:clamp(20px,2vw,32px);max-width:36ch}
 
 /* ---------- Contact ---------- */
 .final{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,96px);align-items:center}
@@ -362,61 +304,50 @@ h2 em{font-style:normal;color:var(--accent)}
 @media (max-width:1380px){.nav{display:none}.menu-btn{display:block}.hdr .btn{margin-inline-start:auto}}
 @media (max-width:1000px){
   .next-link{display:none}
-  .hero-grid,.ch,.mt-head,.master,.case-head,.ap,.final,.model-note{grid-template-columns:1fr}
-  .ring{max-width:440px;width:100%;margin:0 auto}
-  .lanes{grid-template-columns:72px repeat(3,minmax(0,1fr))}
-  .out{grid-column:2 / -1;grid-row:auto;margin:6px 0 0;order:1}
-  .lifecycle{grid-template-columns:1fr}
-  .handoff{flex-direction:row;padding:10px 0}
-  .handoff span{writing-mode:horizontal-tb;transform:none}
-  .handoff i{transform:rotate(-90deg)}
-  .stages{grid-template-columns:1fr 1fr}
-  .stage:nth-child(3){border-right:0;padding-right:0}
-  .stage:nth-child(n+3){border-top:1px solid var(--line)}
-  .conv{grid-template-columns:1fr}
-  .conv svg{display:none}
-  .res{margin-top:12px}
-  .phases{display:none}
-  .steps{grid-template-columns:1fr;gap:18px}
-  .steps:before{top:17px;bottom:17px;right:17px;left:auto;width:2px;height:auto}
-  .steps .bar{display:none}
-  .steps li{display:grid;grid-template-columns:36px 1fr;gap:0 14px;padding:0}
-  .steps h3{margin:6px 0 4px}.steps p{grid-column:2}
-  .results{grid-template-columns:1fr 1fr}
-  .results>span{grid-column:1 / -1}
+  .hero-grid,.ch,.pain-head,.sdd-head,.tech-head,.case,.ap,.final{grid-template-columns:1fr}
+  .pv-h{display:none}
+  .pv li{grid-template-columns:36px 1fr;row-gap:8px;padding:14px 0}
+  .pv .arr{grid-column:1;grid-row:2;transform:rotate(-90deg)}
+  .pv .s{grid-column:2}
+  .back{grid-template-columns:1fr}
+  .bq{flex-direction:row;padding:10px 0;justify-content:flex-start}
+  .bq span{text-align:right}
+  .bq i{width:2px;height:22px;flex-shrink:0;order:-1}
+  .bq i:after{left:-4px;top:auto;bottom:-1px;border:4.5px solid transparent;border-top:7px solid var(--accent);border-bottom:0}
+  .lc-grid{--cols:1fr}
+  .zones{display:none}
+  .flow2{grid-template-columns:1fr}
+  .need{border-radius:12px}
+  .ho{flex-direction:row;padding:8px 0}
+  .ho small{writing-mode:horizontal-tb;transform:none}
+  .ho span{transform:rotate(-90deg)}
+  .shared span{grid-column:1}
+  .princ{grid-template-columns:1fr 1fr;gap:0 18px}
+  .princ li{padding-bottom:10px}
+  .techs{grid-template-columns:1fr 1fr}
+  .techs li,.techs li:not(:nth-child(3n+1)){border-right:0;padding:16px 0}
+  .techs li:nth-child(even){border-right:1px solid var(--line);padding-right:16px}
+  .dyn{grid-template-columns:1fr}
+  .plus{padding:10px 0}
   .areas li{grid-template-columns:22px 1fr}
   .areas p{grid-column:2}
-  .lc b{display:none}
-  .ia-cols{grid-template-columns:1fr}
-  .ia-cols div,.ia-cols div+div{padding:14px 0;border-right:0}
-  .ia-cols div+div{border-top:1px solid var(--line-dark)}
   .pillars{grid-template-columns:1fr}
   .pillar,.pillar+.pillar{padding:20px 0;border-right:0}
   .pillar+.pillar{border-top:1px solid var(--line)}
-  .svc-row{grid-template-columns:1fr;row-gap:6px}
 }
 @media (max-width:640px){
   .cx li{padding:16px 14px;min-height:118px}
   .cxw .core{width:96px;height:96px;font-size:12px;box-shadow:0 0 0 6px var(--white),0 0 0 7px var(--line)}
   .cx li b{font-size:15px}
-  .lanes{grid-template-columns:1fr 1fr 1fr}
-  .lanes .who{grid-column:1 / -1;margin-top:6px}
-  .out{grid-column:1 / -1}
-  .cell{font-size:13px;padding:8px 10px}
-  .cell.H i{display:none}
-  .stages{grid-template-columns:1fr}
-  .stage,.stage+.stage{border-right:0;padding-right:0;border-top:1px solid var(--line)}
-  .stage:first-child{border-top:0}
-  .partners li{grid-template-columns:22px 1fr}
-  .partners li span{grid-column:2}
-  .results{grid-template-columns:1fr}
+  .princ{grid-template-columns:1fr}
+  .techs{grid-template-columns:1fr}
+  .techs li:nth-child(even){border-right:0;padding-right:0}
+  .add-list{grid-template-columns:1fr}
   .hero-actions .btn{width:100%;justify-content:center}
   .g2{grid-template-columns:1fr}
   .hdr .btn{padding:9px 12px;font-size:12.5px}.hdr .wrap{gap:8px}.brand{gap:9px}
   .brand-txt b{font-size:15.5px}.brand-txt small{font-size:7.5px;letter-spacing:1.1px}
   .l-long{display:none}
-  .ring .lbl{font-size:22px}.ring .lbl-en{font-size:14px}
-  .ia-foot{flex-direction:column;align-items:stretch}.ia-ctrl button{flex:1}
   .domains{font-size:12px;letter-spacing:.08em}
 }
 .l-short{display:none}
@@ -425,6 +356,7 @@ h2 em{font-style:normal;color:var(--accent)}
   html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
   *,*:before,*:after{animation:none!important;transition-duration:.001ms!important;transition-delay:0s!important}
 }
+
 </style>
 </head>
 <body>
@@ -436,13 +368,13 @@ h2 em{font-style:normal;color:var(--accent)}
       <span class="brand-txt"><b>המאסטר השלישי<i>.</i></b><small>THE THIRD MASTER / ENTERPRISE</small></span>
     </a>
     <nav class="nav" aria-label="ניווט ראשי">
-      <a href="#home">ראשי</a><a href="#challenge">האתגר</a><a href="#model">תפיסת העבודה</a><a href="#methodology">המתודולוגיה</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#services">שירותים</a><a href="#contact">יצירת קשר</a>
+      <a href="#home">ראשי</a><a href="#challenge">האתגר</a><a href="#pain">מהכאב לפתרון</a><a href="#sdd">המתודולוגיה</a><a href="#tech">טכנולוגיות</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#contact">יצירת קשר</a>
     </nav>
     <a class="btn btn-ink" href="#contact"><span class="l-long">תיאום פגישת היכרות</span><span class="l-short">פגישת היכרות</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer">☰</button>
   </div>
   <nav class="drawer" id="drawer" aria-label="ניווט">
-    <a href="#home">ראשי</a><a href="#challenge">האתגר</a><a href="#model">תפיסת העבודה</a><a href="#methodology">המתודולוגיה</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#services">שירותים</a><a href="#contact">יצירת קשר</a>
+    <a href="#home">ראשי</a><a href="#challenge">האתגר</a><a href="#pain">מהכאב לפתרון</a><a href="#sdd">המתודולוגיה</a><a href="#tech">טכנולוגיות</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#contact">יצירת קשר</a>
   </nav>
 </header>
 
@@ -462,7 +394,7 @@ h2 em{font-style:normal;color:var(--accent)}
         <p class="lead rv">אנחנו מתכננים מחדש את שיטות העבודה הארגוניות בעידן הבינה המלאכותית — כך שכל בעל תפקיד יוכל לעבוד מהר יותר, להפיק תוצרים ברמה מקצועית גבוהה יותר ולשמור על מלוא האחריות המקצועית שלו.</p>
         <div class="hero-actions rv">
           <a class="btn btn-accent" href="#contact">תיאום פגישת היכרות <span aria-hidden="true">↖</span></a>
-          <a class="btn btn-line" href="#methodology">להכיר את המתודולוגיה</a>
+          <a class="btn btn-line" href="#sdd">להכיר את המתודולוגיה</a>
         </div>
       </div>
     </div>
@@ -494,159 +426,188 @@ h2 em{font-style:normal;color:var(--accent)}
   </div>
 </section>
 
-<!-- ======================= OPERATING MODEL · two models ======================= -->
-<section class="sec" id="model">
+<!-- ======================= PAIN POINTS → SOLUTIONS ======================= -->
+<section class="sec" id="pain">
   <div class="wrap">
-    <span class="label rv"><b>02</b> / THE OPERATING MODEL</span>
-    <h2 class="rv">שיטת עבודה חדשה. <em>אחריות מקצועית ברורה.</em></h2>
-    <p class="sub rv">כל בעל תפקיד נשאר בגזרתו. יכולות העבודה שלו משתנות.</p>
-    <div class="models anim">
-      <div class="model">
-        <div class="model-h"><b>מודל אוטונומי</b><span>AUTONOMOUS MODEL</span></div>
-        <div class="lanes">
-          <span class="who">איש המקצוע</span>
-          <span class="cell h">מגדיר משימה</span><span class="cell gap" aria-hidden="true"></span><span class="cell h">בודק את התוצאה</span>
-          <span class="out">תוצאה שנבדקת בסוף</span>
-          <span class="who en" style="text-align:right">AI</span>
-          <span class="cell gap" aria-hidden="true"></span><span class="cell a">מנתחת, מתכננת ומבצעת</span><span class="cell gap" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="model ours">
-        <div class="model-h"><b>מודל המאסטר השלישי</b><span>THE THIRD MASTER MODEL</span></div>
-        <div class="lanes">
-          <span class="who">איש המקצוע</span>
-          <span class="cell H span">מוביל את התהליך ומחליט לאורך הדרך<i aria-hidden="true"><em></em><em></em><em></em></i></span>
-          <span class="out">תוצר מקצועי מבוקר</span>
-          <span class="who en" style="text-align:right">AI</span>
-          <span class="cell A span">מלווה אותו לאורך העבודה באמצעות מומחיות מקצועית מובנית</span>
-        </div>
-      </div>
-    </div>
-    <div class="model-note rv">
-      <p>האדם אינו רק גורם מאשר בסוף התהליך — הוא שותף פעיל בקבלת ההחלטות לאורך כל הדרך.</p>
-      <p>מודלים אוטונומיים מתאימים למשימות רבות. בתהליכים מקצועיים מורכבים, שבהם האחריות חייבת להישאר אצל איש המקצוע, נדרש מודל שבו הבינה מלווה ולא מחליפה.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= OPERATING MODEL · lifecycle ======================= -->
-<section class="sec alt" id="lifecycle">
-  <div class="wrap">
-    <span class="label rv"><b>02</b> / THE OPERATING MODEL · ACROSS THE ORGANIZATION</span>
-    <h2 class="rv">כך זה נראה <em>לאורך מחזור החיים.</em></h2>
-    <div class="lifecycle anim" role="list">
-      <div class="role" role="listitem"><small>SYSTEMS ANALYSIS</small><h3>ניתוח מערכות <span class="en">+ AI</span></h3><p>תחקור, ניתוח דרישות, בחינת חלופות והפקת אפיון.</p>
-        <div class="duo"><div><i></i><span><b>המאפיין</b> — אחריות וסמכות</span></div><div><i></i><span><b class="en">AI</b> — מלווה ומאיצה</span></div></div></div>
-      <div class="handoff" aria-label="מעביר: אפיון"><span>אפיון</span><i>←</i></div>
-      <div class="role" role="listitem"><small>ARCHITECTURE</small><h3>ארכיטקטורה <span class="en">+ AI</span></h3><p>בחינת פתרונות, ניתוח השפעות וקבלת החלטות טכנולוגיות.</p>
-        <div class="duo"><div><i></i><span><b>הארכיטקט</b> — אחריות וסמכות</span></div><div><i></i><span><b class="en">AI</b> — מלווה ומאיצה</span></div></div></div>
-      <div class="handoff" aria-label="מעביר: החלטות ארכיטקטוניות"><span>החלטות ארכיטקטוניות</span><i>←</i></div>
-      <div class="role" role="listitem"><small>DEVELOPMENT</small><h3>פיתוח <span class="en">+ AI</span></h3><p>תכנון ומימוש בהתאם לאפיון ולהחלטות הארכיטקטוניות.</p>
-        <div class="duo"><div><i></i><span><b>המפתח</b> — אחריות וסמכות</span></div><div><i></i><span><b class="en">AI</b> — מלווה ומאיצה</span></div></div></div>
-      <div class="handoff" aria-label="מעביר: מימוש"><span>מימוש</span><i>←</i></div>
-      <div class="role" role="listitem"><small>QUALITY ASSURANCE</small><h3>בקרת איכות <span class="en">+ AI</span></h3><p>תכנון בדיקות, זיהוי פערים ובחינת התוצרים.</p>
-        <div class="duo"><div><i></i><span><b>הבודק</b> — אחריות וסמכות</span></div><div><i></i><span><b class="en">AI</b> — מלווה ומאיצה</span></div></div></div>
-    </div>
-    <div class="lc-close rv">
-      <p class="close-line">כל בעל תפקיד נשאר בגזרתו. <span>כל הארגון מתקדם.</span></p>
-      <p>התוצרים עוברים בין בעלי התפקידים — לא סוכן מרכזי אחד שמבצע את כל התהליך.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= OPERATING MODEL · the three partners ======================= -->
-<section class="sec" id="master">
-  <div class="wrap master">
-    <div>
-      <span class="label rv"><b>02</b> / THE THIRD MASTER</span>
-      <h2 class="rv">שלושה שותפים. <em>מאסטר שלישי.</em></h2>
-      <p class="lead rv">בכל אחד מהשלבים, העבודה נשענת על שלושה שותפים — וכל אחד מהם מביא את מה שרק הוא יכול להביא.</p>
-      <ul class="partners rv" id="partners">
-        <li tabindex="0"><i class="sw s0"></i><b>איש המקצוע</b><span>מומחיות, שיקול דעת ואחריות.</span></li>
-        <li tabindex="0"><i class="sw s1"></i><b class="en" style="text-align:right">AI</b><span>יכולות ניתוח, חשיבה וביצוע.</span></li>
-        <li tabindex="0"><i class="sw s2"></i><b class="en" style="text-align:right">Skill</b><span>מומחיות ושיטת עבודה מובנית.</span></li>
-      </ul>
-      <p class="master-close rv">שלושתם יחד יוצרים את המאסטר השלישי.</p>
-    </div>
-    <figure class="ring rv" id="ring" aria-label="שלושה רכיבים — איש המקצוע, AI וסקיל — מתחברים יחד למאסטר השלישי">
-      <svg viewBox="-60 20 640 540" id="ringSvg"></svg>
-    </figure>
-  </div>
-</section>
-
-<!-- ======================= THE METHODOLOGY ======================= -->
-<section class="sec alt" id="methodology">
-  <div class="wrap">
-    <div class="mt-head">
+    <div class="pain-head">
       <div>
-        <span class="label rv"><b>03</b> / THE METHODOLOGY</span>
-        <h2 class="rv">מתכננים מחדש. <em>לא מתחילים מאפס.</em></h2>
+        <span class="label rv"><b>02</b> / FROM PAIN TO SOLUTION</span>
+        <h2 class="rv">יכולות אדירות. <em>תוצאות שלא תמיד מצדיקות את ההשקעה.</em></h2>
       </div>
-      <p class="lead rv">אנחנו לא מגיעים עם מתודולוגיה קשיחה או עם ספריית סקילים שחייבים לאמץ. <b>מתחילים בהבנת הארגון ובתכנון שיטת העבודה המתאימה לו — ורק לאחר מכן בוחרים את הפתרונות הטכנולוגיים.</b></p>
+      <div class="rv">
+        <p class="lead">ארגונים משקיעים בכלי הבינה המלאכותית המתקדמים ביותר, אך לא תמיד מצליחים לתרגם את יכולותיהם לחיסכון משמעותי בזמן ולשיפור איכות התוצרים.</p>
+        <p class="lead">במערכות ארגוניות מורכבות, הבעיה אינה בהכרח ביכולות הבינה, אלא בשיטת העבודה, בידע שעומד לרשותה ובאופן שבו היא משתלבת בתהליך המקצועי.</p>
+      </div>
     </div>
-    <ol class="stages rv">
-      <li class="stage" tabindex="0"><span class="n"><small>DESIGN</small><b>01</b></span><h3>תכנון שיטת העבודה</h3><p>הגדרת תהליכי העבודה, התוצרים המקצועיים, חלוקת האחריות, נקודות ההחלטה והבקרות הנדרשות.</p></li>
-      <li class="stage" tabindex="0"><span class="n"><small>KNOWLEDGE</small><b>02</b></span><h3>ארכיטקטורת הידע</h3><p>הנגשת הידע העסקי והטכנולוגי, המומחיות, התשתיות והסטנדרטים הארגוניים לבינה המלאכותית.</p></li>
-      <li class="stage lev" tabindex="0"><span class="n"><small>LEVERAGE &amp; ADAPT</small><b>03</b></span><h3>מינוף והתאמת יכולות <span class="en">AI</span></h3><p>איתור ובחינת פתרונות מקצועיים הקיימים בשוק, התאמתם לשיטת העבודה הארגונית והשלמת היכולות החסרות.</p></li>
-      <li class="stage" tabindex="0"><span class="n"><small>TRANSFORM</small><b>04</b></span><h3>הטמעה, בקרה ומדידה</h3><p>יישום בתהליכים מקצועיים אמיתיים, ליווי הצוותים, מדידת התוצאות ושיפור מתמשך.</p></li>
+    <div class="pv-h" aria-hidden="true"><span></span><span>הכאב</span><span></span><span>הפתרון</span></div>
+    <ol class="pv anim">
+      <li><span class="n">01</span><div class="p"><b>החיסכון בזמן נשחק</b><span>הבינה מייצרת תוצרים במהירות, אך הזמן המושקע בבדיקות, בתיקונים ובהשלמות פוגע בחיסכון.</span></div><span class="arr" aria-hidden="true">←</span><p class="s">עבודה על בסיס מפרט מקצועי, מדויק ומאושר, הכולל את הדרישות וההחלטות שעליהן נשען המימוש.</p></li>
+      <li><span class="n">02</span><div class="p"><b>הבינה אינה מכירה את הארגון</b><span>היא אינה מכירה את המערכות הקיימות, התהליכים העסקיים, הרגולציה, התשתיות והסטנדרטים הארגוניים.</span></div><span class="arr" aria-hidden="true">←</span><p class="s">ארכיטקטורת ידע המנגישה לבינה את המידע העסקי והטכנולוגי הנדרש בכל שלב בתהליך.</p></li>
+      <li><span class="n">03</span><div class="p"><b>החלטות מקצועיות שאינן בשליטת המומחה</b><span>איש המקצוע נדרש לבדוק בדיעבד תוצרים והחלטות שלא היה שותף לגיבושם.</span></div><span class="arr" aria-hidden="true">←</span><p class="s">הבינה מלווה את איש המקצוע לאורך התהליך, מאתגרת את חשיבתו, מציפה פערים ומקדמת את עבודתו. ההחלטות והאחריות נשארות בידיו.</p></li>
+      <li><span class="n">04</span><div class="p"><b>אין שיטת עבודה ארגונית אחידה</b><span>כל עובד משתמש בבינה בצורה אחרת, והתוצאות תלויות במיומנות האישית שלו ובהנחיות שהוא מספק.</span></div><span class="arr" aria-hidden="true">←</span><p class="s">מתודולוגיית עבודה ארגונית המשלבת מומחיות מקצועית, תהליכים מובנים, סטנדרטים ובקרות.</p></li>
+      <li><span class="n">05</span><div class="p"><b>אין רציפות בין האפיון לפיתוח</b><span>האפיון, הפיתוח והבדיקות מתנהלים כתהליכים נפרדים, והבינה נדרשת להשלים מידע ולהסיק החלטות שלא הוגדרו.</span></div><span class="arr" aria-hidden="true">←</span><p class="s">מחזור חיים מבוסס <span class="en">SDD</span>, שבו כל תוצר מקצועי מהווה בסיס ברור ומבוקר לשלב הבא.</p></li>
+      <li><span class="n">06</span><div class="p"><b>לא ממנפים מספיק את היכולות שכבר קיימות</b><span>ארגונים מנסים לבנות פתרונות מאפס, גם כאשר קיימות בשוק יכולות <span class="en">AI</span> מקצועיות המתאימות לטכנולוגיות שלהם.</span></div><span class="arr" aria-hidden="true">←</span><p class="s">איתור פתרונות קיימים, התאמתם למתודולוגיה הארגונית והשלמת היכולות החסרות בלבד.</p></li>
     </ol>
+    <p class="close-line pain-close rv">הפתרון אינו בהכרח כלי <span class="en">AI</span> טוב יותר. <span>הפתרון הוא שיטת עבודה נכונה יותר.</span></p>
   </div>
 </section>
 
-<!-- ======================= THE METHODOLOGY · leverage ======================= -->
-<section class="sec" id="leverage">
+<!-- ======================= SDD · how the methodology was designed ======================= -->
+<section class="sec alt" id="sdd">
   <div class="wrap">
-    <span class="label rv"><b>03</b> / THE METHODOLOGY · LEVERAGE &amp; ADAPT</span>
-    <h2 class="rv" style="max-width:24ch">ממנפים את מה שכבר קיים. מתאימים את מה שנדרש. <em>בונים רק את מה שחסר.</em></h2>
-    <div class="conv anim">
+    <div class="sdd-head">
       <div>
-        <ul class="src">
-          <li><small>מהשוק</small><b>יכולות <span class="en">AI</span> ומומחיות טכנולוגית הקיימות בשוק</b></li>
-          <li><small>מהארגון</small><b>הידע, המומחיות והסטנדרטים של הארגון</b></li>
-          <li class="ours"><small>מהמאסטר השלישי</small><b>המתודולוגיה והארכיטקטורה של המאסטר השלישי</b></li>
+        <span class="label rv"><b>03</b> / THE METHODOLOGICAL FOUNDATION</span>
+        <h2 class="rv">פיתוח טוב יותר מתחיל <em>הרבה לפני כתיבת הקוד.</em></h2>
+        <span class="spec-sub rv">SPEC-DRIVEN DEVELOPMENT</span>
+        <div class="rv" style="margin-top:clamp(12px,2vh,20px)">
+          <p class="lead">פיתוח מונחה מפרט (<span class="en">SDD</span>) מאפשר לבינה המלאכותית לעבוד על בסיס דרישות והחלטות מקצועיות, במקום להשלים בעצמה את מה שחסר.</p>
+          <p class="lead">אבל בארגונים עתירי ידע ומערכות מורכבות, יצירת המפרט היא בעצמה אתגר מקצועי משמעותי.</p>
+        </div>
+      </div>
+      <div class="pivot rv">
+        <b>כאן מתחילה המתודולוגיה שלנו.</b>
+        <p>אנחנו מתכננים מחדש את כל מחזור חיי האפיון והפיתוח — מהבנת הצורך העסקי, דרך יצירת מפרט איכותי ועד למימוש ולבדיקות.</p>
+        <p>בכל שלב הבינה מלווה את איש המקצוע, מאיצה את עבודתו ומעלה את רמת התוצרים, תוך שמירה על גבולות האחריות והסמכות המקצועית שלו.</p>
+      </div>
+    </div>
+    <div class="think anim" aria-label="סדר החשיבה והתכנון של המתודולוגיה">
+      <div class="think-cap"><b>איך תכננו את המתודולוגיה — תכנון לאחור, מהחזון אל הפתרון</b><span>סדר החשיבה והתכנון, לא סדר העבודה השוטפת</span></div>
+      <div class="back">
+        <div class="bn v"><small>THE STARTING POINT</small><h3><span class="en">SDD</span> — פיתוח מונחה מפרט</h3><p>החזון המקצועי שאליו רצינו להגיע.</p></div>
+        <div class="bq"><span>מה נדרש כדי שהבינה תוכל לפתח בצורה מקצועית?</span><i></i></div>
+        <div class="bn"><small>QUALITY SPEC</small><h3>מפרט איכותי</h3><p>דרישות מדויקות, החלטות מקצועיות, תרחישים, אילוצים וקריטריוני קבלה.</p></div>
+        <div class="bq"><span>כיצד מייצרים מפרט כזה במערכת ארגונית מורכבת?</span><i></i></div>
+        <div class="bn"><small>AI-BASED ANALYSIS</small><h3>מתודולוגיית אפיון מבוססת <span class="en">AI</span></h3><p>תחקור, ניתוח מערכות, בחינת חלופות, קבלת החלטות ובקרת איכות.</p></div>
+        <div class="bq"><span>מה הבינה צריכה כדי ללוות את המאפיין בצורה מקצועית?</span><i></i></div>
+        <div class="bn"><small>KNOWLEDGE &amp; AI ARCHITECTURE</small><h3>ארכיטקטורת ידע וארכיטקטורת <span class="en">AI</span></h3><p>ידע עסקי וטכנולוגי, מומחיות מקצועית, כלים, <span class="en">Skills</span> ובקרות.</p><span class="later">הכלים וה־<span class="en">Skills</span> נגזרים מהתכנון — הם לא נקודת המוצא.</span></div>
+        <div class="bq"><span>והתוצאה:</span><i></i></div>
+        <div class="bn end"><small>THE RESULT</small><h3>שיטת עבודה ארגונית חדשה</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SDD · how the organization works with it ======================= -->
+<section class="sec" id="sdd-flow">
+  <div class="wrap">
+    <span class="label rv"><b>03</b> / SPEC-DRIVEN DEVELOPMENT · IN PRACTICE</span>
+    <h2 class="rv" style="max-width:24ch">וכך הארגון עובד באמצעותה: <em>מחזור חיי הפיתוח בפועל.</em></h2>
+    <div class="lc-grid anim">
+      <div class="zones" aria-hidden="true"><span class="zb">הגזרה העסקית והאפיונית — החלטות עסקיות</span><span class="zt">הגזרה הטכנולוגית — החלטות מימוש</span></div>
+      <div class="flow2">
+        <div class="need">צורך עסקי</div>
+        <div class="ho" aria-hidden="true"><span>←</span></div>
+        <div class="st"><small>BUSINESS &amp; SYSTEMS ANALYSIS</small><h3>אפיון עסקי ומערכתי</h3><div class="who2"><i>מנתח מערכות</i><i class="en">+ AI</i><i class="en">+ Skill</i></div><p class="out2"><b>תוצר</b>אפיון עסקי ומערכתי מאושר.</p></div>
+        <div class="ho" aria-hidden="true"><span>←</span><small>מאושר</small></div>
+        <div class="st spec"><small>SPEC</small><h3>תכנון ומפרטי פיתוח</h3><div class="who2"><i>ארכיטקט ומפתח</i><i class="en">+ AI</i><i class="en">+ Skill</i></div><p class="out2"><b>תוצר</b>מפרטי מימוש המבוססים על האפיון המאושר.</p></div>
+        <div class="ho" aria-hidden="true"><span>←</span><small>מאושר</small></div>
+        <div class="st"><small>SPEC-DRIVEN DEVELOPMENT</small><h3>פיתוח מונחה מפרט</h3><div class="who2"><i>מפתח</i><i class="en">+ AI</i><i class="en">+ Skill</i></div><p class="out2"><b>תוצר</b>מימוש בהתאם למפרט ולהחלטות הטכנולוגיות.</p></div>
+        <div class="ho" aria-hidden="true"><span>←</span></div>
+        <div class="st"><small>QUALITY ASSURANCE</small><h3>בדיקות ובקרת איכות</h3><div class="who2"><i class="en">QA</i><i class="en">+ AI</i><i class="en">+ Skill</i></div><p class="out2"><b>תוצר</b>אימות המימוש מול הדרישות והמפרטים.</p></div>
+      </div>
+      <div class="shared"><span>המפרטים — בסיס משותף לפיתוח, לבדיקות ולשמירה על עקיבות</span></div>
+    </div>
+    <ul class="princ rv">
+      <li><b>כל בעל תפקיד נשאר בגזרתו.</b> הבינה אינה מחליפה את מנתח המערכות, הארכיטקט, המפתח או הבודק — היא מעניקה לכל אחד מהם יכולות ומומחיות מובנית המותאמות לעבודתו.</li>
+      <li><b>תוצרים מאושרים עוברים בין בעלי התפקידים.</b> כל שלב מתחיל מבסיס ברור ומבוקר.</li>
+      <li><b>האפיון העסקי אינו זהה למפרט הפיתוח.</b> החלטות עסקיות נשארות בגזרה העסקית והאפיונית; החלטות מימוש — בגזרה הטכנולוגית.</li>
+      <li><b>המפרט במרכז.</b> הוא הבסיס לעבודת הבינה בשלב הפיתוח, לבדיקות ולעקיבות.</li>
+    </ul>
+    <p class="close-line sdd-close rv">לא רק להאיץ את הפיתוח. <span>להפוך את כל הדרך אליו לאפקטיבית יותר.</span></p>
+  </div>
+</section>
+
+<!-- ======================= TECHNOLOGY FIT ======================= -->
+<section class="sec alt" id="tech">
+  <div class="wrap">
+    <div class="tech-head">
+      <div>
+        <span class="label rv"><b>04</b> / YOUR TECHNOLOGY</span>
+        <h2 class="rv">הטכנולוגיה שלכם. <em>יכולות חדשות.</em></h2>
+      </div>
+      <div class="rv">
+        <p class="lead">לכל סביבה טכנולוגית יש כלים, יכולות <span class="en">AI</span> ומומחיות מקצועית ייחודיים.</p>
+        <p class="lead" style="margin-top:10px">אנחנו מאתרים את הפתרונות המתקדמים הקיימים בשוק, מתאימים אותם לשיטת העבודה הארגונית ומשלימים את הפערים.</p>
+      </div>
+    </div>
+    <ul class="techs anim" aria-label="תחומי התאמה אפשריים">
+      <li><b>Microsoft</b><span class="en" style="text-align:right">Dynamics 365 · Power Platform · .NET</span></li>
+      <li><b>Salesforce</b><span class="en" style="text-align:right">CRM · Agentforce</span></li>
+      <li><b>Adobe</b><span class="en" style="text-align:right">AEM</span></li>
+      <li><b>SAP</b><span>מערכות ארגוניות</span></li>
+      <li><b>AWS / Google Cloud</b><span>ענן ותשתיות</span></li>
+      <li><b>Core &amp; Legacy</b><span class="en" style="text-align:right">AS400 · COBOL · Java</span></li>
+    </ul>
+    <p class="tech-note rv">תחומי התאמה אפשריים של המתודולוגיה — לא פרויקטים שבוצעו ולא שותפויות רשמיות.</p>
+  </div>
+</section>
+
+<!-- ======================= TECHNOLOGY FIT · Microsoft Dynamics 365 example ======================= -->
+<section class="sec dark" id="dynamics">
+  <div class="wrap">
+    <div class="dyn-head">
+      <div>
+        <span class="label rv"><b>04</b> / EXAMPLE · <span class="en">MICROSOFT DYNAMICS 365</span></span>
+        <h2 class="rv">מה כבר קיים. <em>מה אנחנו מוסיפים.</em></h2>
+      </div>
+      <span class="illus rv">דוגמה להמחשה — לא הטמעה שבוצעה בפועל</span>
+    </div>
+    <div class="dyn anim">
+      <div class="rv">
+        <h3>מה כבר קיים — יכולות ש־<span class="en">Microsoft</span> מציעה</h3>
+        <ul class="ex-list">
+          <li>Microsoft Power Platform Skills</li>
+          <li>Dataverse Skills</li>
+          <li>Plan Designer</li>
+          <li>App Builder</li>
+          <li>Dataverse MCP</li>
+          <li>Power Platform CLI</li>
         </ul>
-        <p class="vend">דוגמאות למקורות של יכולות קיימות: <span class="en">Microsoft · Salesforce · Anthropic · Google · AWS</span><br>השמות מובאים כדוגמה בלבד ואינם מעידים על שותפות עסקית.</p>
+        <a class="repo" href="https://github.com/microsoft/power-platform-skills" target="_blank" rel="noopener noreferrer">github.com/microsoft/power-platform-skills ↗</a>
       </div>
-      <svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M200 50 C110 50 90 150 0 150"/><path d="M200 150 L0 150"/><path class="o" d="M200 250 C110 250 90 150 0 150"/>
-      </svg>
-      <div class="res"><small>RESULT</small><b>יכולת עבודה ארגונית חדשה.</b></div>
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="rv">
+        <h3>מה אנחנו מוסיפים</h3>
+        <ul class="add-list">
+          <li><span>מתודולוגיית אפיון ופיתוח המבוססת על <span class="en">SDD</span>.</span></li>
+          <li><span>התאמת היכולות הקיימות לגבולות האחריות של בעלי התפקידים.</span></li>
+          <li><span>הנגשת הידע העסקי והטכנולוגי של הארגון.</span></li>
+          <li><span>שילוב הסטנדרטים והבקרות המקצועיות.</span></li>
+          <li><span>התאמת התוצרים למעבר בין אפיון, פיתוח ובדיקות.</span></li>
+          <li><span>השלמת היכולות שאינן קיימות בפתרונות המדף.</span></li>
+        </ul>
+      </div>
     </div>
+    <div class="dyn-res rv"><small>RESULT</small><b>מחזור חיי פיתוח מבוסס <span class="en">AI</span>, המותאם לסביבה הטכנולוגית ולשיטת העבודה של הארגון.</b></div>
+    <p class="close-line dyn-close rv">ממנפים את מה שכבר קיים. מתאימים את מה שנדרש. <span>בונים רק את מה שחסר.</span></p>
   </div>
 </section>
 
-<!-- ======================= PROVEN IN PRACTICE · SDD case study ======================= -->
-<section class="sec dark" id="case">
-  <div class="wrap">
-    <div class="case-head">
-      <div>
-        <span class="label rv"><b>04</b> / PROVEN IN PRACTICE</span>
-        <h2 class="rv">מחזון מקצועי <em>לשינוי שכבר עובד בשטח.</em></h2>
-      </div>
-      <p class="lead rv">שינוי של שיטת העבודה בארגון — מהחזון של פיתוח מונחה אפיון, דרך המתודולוגיה, ועד הארכיטקטורה וההטמעה. בסדר הזה, ולא בסדר ההפוך.</p>
-    </div>
-    <div class="flow anim">
-      <div class="phases" aria-hidden="true">
-        <span class="v">VISION<b>חזון</b></span><span class="m">METHODOLOGY<b>← מתודולוגיה</b></span><span class="a">ARCHITECTURE<b>← ארכיטקטורה</b></span><span class="p">PRACTICE<b>← שטח</b></span>
-      </div>
-      <ol class="steps">
-        <span class="bar" aria-hidden="true"></span>
-        <li><i>01</i><h3>נקודת המוצא</h3><p>הגדרת חזון של פיתוח מונחה אפיון — <span class="en">Spec-Driven Development</span>.</p></li>
-        <li><i>02</i><h3>תכנון לאחור</h3><p>כדי לאפשר פיתוח מונחה אפיון: כיצד צריך להיראות האפיון, מה הוא צריך להכיל ובאילו סטנדרטים עליו לעמוד.</p></li>
-        <li><i>03</i><h3>הגדרה מחדש של עבודת המאפיין</h3><p>תהליך שבו הבינה מלווה את מנתח המערכות בתחקור, בהבנת הצורך, בניתוח המערכת הקיימת, בבחינת חלופות ובהפקת האפיון.</p></li>
-        <li><i>04</i><h3>ארכיטקטורת ידע</h3><p>הנגשת הידע העסקי, האפיוני והטכנולוגי הנדרש לעבודה מקצועית על מערכות קיימות.</p></li>
-        <li><i>05</i><h3>ארכיטקטורת <span class="en">AI</span></h3><p>התאמת היכולות הטכנולוגיות למתודולוגיית העבודה שהוגדרה.</p></li>
-        <li><i>06</i><h3>הטמעה בשטח</h3><p>בחינת התהליך עם אנשי המקצוע, מדידת תוצאות ושיפור המתודולוגיה.</p></li>
+<!-- ======================= PROVEN IN PRACTICE · the real case study ======================= -->
+<section class="sec" id="case">
+  <div class="wrap case">
+    <div>
+      <span class="label rv"><b>05</b> / PROVEN IN PRACTICE</span>
+      <h2 class="rv">מחזון מקצועי <em>לשינוי שכבר עובד בשטח.</em></h2>
+      <p class="lead rv">מתודולוגיית האפיון וה־<span class="en">SDD</span> אינה מודל תיאורטי. היא תוכננה, יושמה ונבחנה עם אנשי מקצוע בסביבה ארגונית מורכבת.</p>
+      <ol class="did rv" aria-label="מה יושם ונבחן בשטח">
+        <li>תהליך אפיון שבו הבינה מלווה את מנתחי המערכות</li>
+        <li>ארכיטקטורת ידע על מערכות קיימות</li>
+        <li>סטנדרטים ושערי איכות לתוצרי האפיון</li>
+        <li>פיילוטים עם אנשי המקצוע, מדידת תוצאות ושיפור</li>
       </ol>
     </div>
     <!-- Quantitative results can be added here only once explicitly approved for publication. -->
-    <ul class="results rv" aria-label="תוצאות">
-      <span>RESULTS</span>
-      <li>קיצור משמעותי של זמני האפיון</li>
-      <li>שיפור איכות ואחידות התוצרים</li>
-      <li>שיפור ההתאמה של האפיונים להמשך הפיתוח</li>
-      <li>שמירה על אחריותו המקצועית של מנתח המערכות</li>
-    </ul>
+    <div class="res-box rv">
+      <small>RESULTS</small>
+      <ul>
+        <li>קיצור משמעותי של זמני האפיון</li>
+        <li>שיפור איכות ואחידות התוצרים</li>
+        <li>שיפור ההתאמה של האפיונים להמשך הפיתוח</li>
+        <li>שמירה על אחריותו המקצועית של מנתח המערכות</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -654,69 +615,29 @@ h2 em{font-style:normal;color:var(--accent)}
 <section class="sec" id="applications">
   <div class="wrap ap">
     <div>
-      <span class="label rv"><b>05</b> / APPLICATION AREAS</span>
+      <span class="label rv"><b>06</b> / APPLICATION AREAS</span>
       <h2 class="rv">גם במערכות <em>המורכבות ביותר.</em></h2>
-      <p class="lead rv">המתודולוגיה מתאימה לכל ארגון עתיר ידע. אלה התחומים שבהם היא נבחנה או שבהם היא מתאימה במיוחד.</p>
-      <div class="legend rv"><span><i class="dot-f"></i>ניסיון מעשי</span><span><i class="dot-o"></i>תחום יישום של המתודולוגיה</span></div>
+      <p class="lead rv">המתודולוגיה מתאימה לכל ארגון עתיר ידע. אלה התחומים שבהם נצבר הניסיון המעשי שמאחוריה.</p>
     </div>
     <ul class="areas rv">
-      <li><i class="dot-f" title="ניסיון מעשי"></i><h3>בנקאות וביטוח</h3><p>מערכות ליבה פיננסיות, חוקים עסקיים מורכבים, דרישות רגולטוריות ותהליכים המחייבים דיוק ובקרה.</p></li>
-      <li><i class="dot-f" title="ניסיון מעשי"></i><h3>מערכות קיימות ו־<span class="en">Legacy</span></h3><p>עבודה המבוססת על ידע מצטבר, הבנת מערכות קיימות וניתוח השפעות של שינויים.</p></li>
-      <li><i class="dot-f" title="ניסיון מעשי"></i><h3>מחזור חיי הפיתוח הארגוני</h3><p>אפיון, ארכיטקטורה, פיתוח ובקרת איכות במסגרת מתודולוגיה ארגונית מבוססת <span class="en">AI</span>.</p></li>
-      <li><i class="dot-o" title="תחום יישום"></i><h3><span class="en">CRM</span> ופלטפורמות <span class="en">Enterprise</span></h3><p>מינוף יכולות <span class="en">AI</span> מקצועיות הקיימות בפלטפורמות כגון <span class="en">Microsoft Dynamics 365</span> ו־<span class="en">Salesforce</span>, והתאמתן לתהליכי העבודה הארגוניים. <a href="#d365">לדוגמה ←</a></p></li>
+      <li><i class="dot-f"></i><h3>בנקאות וביטוח</h3><p>מערכות ליבה פיננסיות, חוקים עסקיים מורכבים, דרישות רגולטוריות ותהליכים המחייבים דיוק ובקרה.</p></li>
+      <li><i class="dot-f"></i><h3>מערכות קיימות ו־<span class="en">Legacy</span></h3><p>עבודה המבוססת על ידע מצטבר, הבנת מערכות קיימות וניתוח השפעות של שינויים.</p></li>
+      <li><i class="dot-f"></i><h3>מחזור חיי הפיתוח הארגוני</h3><p>אפיון, ארכיטקטורה, פיתוח ובקרת איכות במסגרת מתודולוגיה ארגונית מבוססת <span class="en">AI</span>.</p></li>
     </ul>
   </div>
 </section>
 
-<!-- ======================= APPLICATION AREAS · Dynamics 365 illustration ======================= -->
-<section class="sec dark" id="d365">
-  <div class="wrap">
-    <div class="ia-head">
-      <div>
-        <span class="label rv"><b>05</b> / ILLUSTRATION · <span class="en">DYNAMICS 365</span></span>
-        <h2 class="rv">ממנפים את מה שקיים. <em>לא בונים מאפס.</em></h2>
-      </div>
-      <p class="lead rv" style="max-width:460px">מחזור חיי פיתוח מותאם לארגון, שממנף יכולות קיימות במקום לפתח אותן מחדש. בכל שלב: מה המטרה, מה הבינה מקדמת, ומה נשאר באחריות איש המקצוע.</p>
-    </div>
-    <ul class="joins rv" aria-label="מה מתחבר בדוגמה"><span>מחברים:</span><li>היכולות המקצועיות הקיימות של <span class="en">Microsoft</span></li><li>הידע והסטנדרטים של הארגון</li><li>שיטת העבודה של המאפיין והמפתח</li><li>גבולות האחריות והבקרות</li></ul>
-    <!-- Stand-alone component: reads window.METHOD_EXAMPLE (examples/*.js) -->
-    <div class="ia rv" id="ia">
-      <div class="ia-top"><b id="iaTitle"><small id="iaCtx"></small></b><span class="illus" id="iaNote"></span></div>
-      <div class="lc" id="lc" role="tablist" aria-label="שלבי מחזור החיים"><span class="fill" id="lcFill" aria-hidden="true"></span></div>
-      <div class="ia-body" id="iaBody" role="tabpanel" aria-live="polite"></div>
-      <div class="ia-foot">
-        <div><p class="ia-out" id="iaOut"></p><div class="trace" id="iaTrace" aria-label="עקיבות לצורך העסקי"></div></div>
-        <div class="ia-ctrl"><button type="button" id="iaPrev">→ הקודם</button><button type="button" class="pri" id="iaNext">השלב הבא ←</button></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ======================= EXPERIENCE ======================= -->
 <section class="sec alt" id="experience">
   <div class="wrap">
-    <span class="label rv"><b>06</b> / EXPERIENCE</span>
+    <span class="label rv"><b>07</b> / EXPERIENCE</span>
     <h2 class="rv">ניסיון במערכות מורכבות. <em>ניסיון בהובלת שינוי.</em></h2>
     <div class="pillars rv">
       <div class="pillar"><small>ENTERPRISE SYSTEMS</small><h3>עשור של ניסיון במערכות מידע, בנקאות וביטוח</h3><p>היכרות מעשית עם מערכות ליבה, תהליכים עסקיים מורכבים, ממשקים, פיתוח וניתוח מערכות.</p></div>
       <div class="pillar"><small>AI METHODOLOGIES</small><h3>ניסיון מעשי בתכנון ובהטמעת מתודולוגיות <span class="en">AI</span></h3><p>הובלת תהליכים מקצועיים הכוללים תכנון שיטות עבודה, ארכיטקטורת ידע, ארכיטקטורת <span class="en">AI</span>, בקרות וליווי אנשי מקצוע.</p></div>
     </div>
     <p class="close-line ex-close rv">לא רק להכיר את הטכנולוגיה החדשה. <span>להבין את המציאות הארגונית שאליה היא נכנסת.</span></p>
-  </div>
-</section>
-
-<!-- ======================= SERVICES ======================= -->
-<section class="sec" id="services">
-  <div class="wrap">
-    <span class="label rv"><b>07</b> / SERVICES</span>
-    <h2 class="rv">מתכנון אסטרטגי <em>ליכולת ארגונית.</em></h2>
-    <div class="svc">
-      <div class="svc-row rv"><span class="i">AI STRATEGY</span><h3>אסטרטגיית <span class="en">AI</span> ארגונית</h3><p>מיפוי הזדמנויות, הגדרת יעדים ותכנון מודל העבודה העתידי של הארגון.</p></div>
-      <div class="svc-row rv"><span class="i">METHODOLOGY DESIGN</span><h3>תכנון מתודולוגיות עבודה</h3><p>הגדרת תהליכים, תוצרים, תחומי אחריות, סטנדרטים ובקרות בעידן ה־<span class="en">AI</span>.</p></div>
-      <div class="svc-row rv"><span class="i">AI ARCHITECTURE</span><h3>ארכיטקטורה והתאמת פתרונות</h3><p>בחינת היכולות הקיימות בשוק, תכנון ארכיטקטורת ידע ו־<span class="en">AI</span>, התאמה לארגון והשלמת פערים.</p></div>
-      <div class="svc-row rv"><span class="i">ENTERPRISE ENABLEMENT</span><h3>ליווי מקצועי והטמעה</h3><p>תכנון פיילוטים, ליווי הצוותים המקצועיים, מדידת תוצאות ושיפור מתמשך.</p></div>
-    </div>
-    <p class="close-line svc-close rv">המטרה אינה ליצור תלות בספק חיצוני, <span>אלא לבנות בארגון יכולת מקצועית עצמאית ומתפתחת.</span></p>
   </div>
 </section>
 
@@ -757,7 +678,6 @@ h2 em{font-style:normal;color:var(--accent)}
   </div>
 </footer>
 
-<script src="examples/crm-inquiries.js"></script>
 <script>
 (function(){
 'use strict';
@@ -775,55 +695,6 @@ $$('.rv,.anim').forEach(n=>io.observe(n));
 const drawer=$('#drawer'),mb=$('#menuBtn');const closeMenu=()=>{drawer.classList.remove('show');mb.setAttribute('aria-expanded','false')};
 mb.addEventListener('click',()=>{const o=!drawer.classList.contains('show');drawer.classList.toggle('show',o);mb.setAttribute('aria-expanded',String(o))});
 drawer.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
-
-/* ---------- the third master: professional, AI and skill close one ring ---------- */
-(function(){
-  const svg=$('#ringSvg');const C=260,R=170;
-  const P=[{n:'איש המקצוע',e:'THE PROFESSIONAL',c:'#171a18',a:-90},{n:'AI',e:'ANALYSIS & EXECUTION',c:'#8d918a',a:30},{n:'Skill',e:'EXPERTISE & METHOD',c:'#fc693f',a:150}];
-  const pt=(d,r)=>[C+r*Math.cos(d*Math.PI/180),C+r*Math.sin(d*Math.PI/180)];
-  const segs=P.map(p=>{const g=el('g',{class:'seg'},svg);const [x0,y0]=pt(p.a-56,R),[x1,y1]=pt(p.a+56,R);
-    el('path',{class:'arc',d:`M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}`,stroke:p.c},g);
-    const top=p.a===-90,lx=top?C:pt(p.a,R)[0],ly=top?C-R-44:C+R+58;
-    const t=el('text',{x:lx,y:ly,'text-anchor':'middle',class:'lbl',fill:'#171a18'},g);t.textContent=p.n;
-    const te=el('text',{x:lx,y:ly+18,'text-anchor':'middle',class:'lbl-en'},g);te.textContent=p.e;
-    const [ox,oy]=pt(p.a,46);g.dataset.off=`translate(${ox-C}px,${oy-C}px)`;g.style.transform=reduce?'none':g.dataset.off;return g});
-  el('circle',{cx:C,cy:C,r:98,fill:'#171a18'},svg);
-  const m=el('g',{transform:`rotate(-9 ${C} ${C-18})`},svg);el('circle',{cx:C,cy:C-18,r:26,fill:'none',stroke:'#fffdf7','stroke-width':3.4},m);
-  const tt=el('text',{x:C,y:C-9,'text-anchor':'middle',fill:'#fffdf7','font-size':25,'font-weight':900,'font-family':'Arial,sans-serif','letter-spacing':'-4'},m);tt.textContent='III';
-  el('circle',{cx:C-20,cy:C-41,r:6,fill:'#fc693f',stroke:'#171a18','stroke-width':2},svg);
-  const t1=el('text',{x:C,y:C+38,'text-anchor':'middle',fill:'#fffdf7','font-size':12.5,'font-weight':800,'letter-spacing':'2'},svg);t1.textContent='THE THIRD MASTER';
-  const ring=$('#ring'),items=$$('#partners li');
-  const focus=k=>{ring.classList.toggle('dim',k!=null);segs.forEach((g,j)=>g.classList.toggle('on',j===k));items.forEach((li,j)=>li.classList.toggle('on',j===k))};
-  segs.forEach((g,k)=>{g.addEventListener('mouseenter',()=>focus(k));g.addEventListener('mouseleave',()=>focus(null))});
-  items.forEach((li,k)=>{li.addEventListener('mouseenter',()=>focus(k));li.addEventListener('mouseleave',()=>focus(null));li.addEventListener('focus',()=>focus(k));li.addEventListener('blur',()=>focus(null))});
-  // the three parts come together: the ring is complete only when all three are in place
-  new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();segs.forEach((g,k)=>setTimeout(()=>{g.style.transform='none'},reduce?0:300+k*400))}),{threshold:.3}).observe(ring);
-})();
-
-/* ---------- Dynamics 365 illustration: stand-alone, data from window.METHOD_EXAMPLE ---------- */
-(function(){
-  const X=window.METHOD_EXAMPLE;if(!X)return;const S=X.stages,last=S.length-1;let i=0;
-  $('#iaTitle').prepend(X.title);$('#iaCtx').textContent=X.context;$('#iaNote').textContent=X.note;
-  const lc=$('#lc');
-  S.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='lcb'+k;b.setAttribute('aria-controls','iaBody');
-    if(s.en==='SDD')b.classList.add('sdd');b.innerHTML=`<span class="d">0${k+1}</span><b></b>`;b.querySelector('b').textContent=s.name;b.setAttribute('aria-label','שלב '+(k+1)+': '+s.name);
-    b.addEventListener('click',()=>go(k));lc.appendChild(b)});
-  const btns=$$('#lc button');
-  function go(k,focus){i=Math.max(0,Math.min(last,k));const s=S[i];
-    btns.forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));b.classList.toggle('past',j<i);b.tabIndex=j===i?0:-1});
-    $('#lcFill').style.width=(i/last*86)+'%';
-    const body=$('#iaBody');body.setAttribute('aria-labelledby','lcb'+i);
-    body.innerHTML=`<div class="ia-title"><small>0${i+1} · ${s.en}</small><h3></h3></div><div class="ia-cols"><div><span>מטרת השלב</span><p></p></div><div><span>כך הבינה מקדמת את העבודה</span><p></p></div><div><span>האחריות של איש המקצוע</span><p></p></div></div>`;
-    body.querySelector('h3').textContent=s.name;const ps=body.querySelectorAll('.ia-cols p');ps[0].textContent=s.goal;ps[1].textContent=s.ai;ps[2].textContent=s.pro;
-    const out=$('#iaOut');out.innerHTML='<b></b>';out.querySelector('b').textContent=s.output;
-    // traceability: every output stays linked to the business need
-    const tr=$('#iaTrace');tr.innerHTML='';S.slice(0,i+1).forEach((x,j)=>{const t=document.createElement('i');t.textContent=x.output;if(j===i)t.className='cur';tr.appendChild(t)});
-    $('#iaPrev').disabled=i===0;$('#iaNext').disabled=i===last;
-    if(focus)btns[i].focus()}
-  $('#iaPrev').addEventListener('click',()=>go(i-1));$('#iaNext').addEventListener('click',()=>go(i+1));
-  lc.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;e.preventDefault();e.stopPropagation();go(i+d,true)});
-  go(0);
-})();
 
 /* ---------- contact (FormSubmit, with a regular form post as fallback for filtered networks) ---------- */
 (function(){
@@ -856,8 +727,8 @@ drawer.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 (function(){
   const desk=matchMedia('(min-width:1001px)');
   const secs=[...document.querySelectorAll('main>section')],ids=secs.map(x=>x.id);
-  const NAMES={home:'ראשי',challenge:'האתגר',model:'תפיסת העבודה',lifecycle:'לאורך מחזור החיים',master:'שלושת השותפים',methodology:'המתודולוגיה',leverage:'מינוף יכולות קיימות',case:'מקרה הבוחן',applications:'תחומי היישום',d365:'הדגמה: Dynamics 365',experience:'הניסיון',services:'שירותים',contact:'יצירת קשר'};
-  const NAVOF={lifecycle:'model',master:'model',leverage:'methodology',d365:'applications'};
+  const NAMES={home:'ראשי',challenge:'האתגר',pain:'מהכאב לפתרון',sdd:'המתודולוגיה',['sdd-flow']:'מחזור חיי הפיתוח בפועל',tech:'הטכנולוגיה שלכם',dynamics:'דוגמה: Dynamics 365',case:'מקרה הבוחן',applications:'תחומי היישום',experience:'הניסיון',contact:'יצירת קשר'};
+  const NAVOF={'sdd-flow':'sdd',dynamics:'tech'};
   secs.forEach((x,k)=>{if(k<secs.length-1){const a=document.createElement('a');a.className='next-link';a.href='#'+ids[k+1];a.textContent='הבא: '+NAMES[ids[k+1]]+' ←';x.appendChild(a)}});
   let cur=-1,lock=0;
   function fit(){if(cur<0||!desk.matches)return;const x=secs[cur],w=x.querySelector(':scope>.wrap');w.style.zoom='';x.style.overflowY='';
