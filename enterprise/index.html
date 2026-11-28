@@ -543,15 +543,16 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.cl
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
     fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
       .then(r=>r.json().catch(()=>({})).then(d=>{if(!r.ok||!(d.success===true||d.success==='true'))throw new Error(d.message||'HTTP '+r.status);return 'ok'}))
-      .catch(err=>{if(err instanceof TypeError||err.name==='AbortError')return frame(data);throw err})
-      .then(fin)
-      .catch(()=>{st.innerHTML='השליחה לא הצליחה. אפשר לנסות שוב או לכתוב ל־<a href="mailto:'+TO+'" dir="ltr">'+TO+'</a>'})
+      .catch(()=>frame(data)) // filtered networks may block or rewrite the AJAX call: fall back to a regular form post
+      .then(h=>fin(h,data))
+      .catch(()=>{st.innerHTML='השליחה לא הצליחה. אפשר <a href="'+mailto(data)+'">לשלוח את הפרטים במייל</a> או לכתוב ל־<a href="mailto:'+TO+'" dir="ltr">'+TO+'</a>'})
       .finally(()=>{clearTimeout(tm);busy=false;btn.disabled=false;btn.innerHTML=lbl})});
   function frame(d){return new Promise(res=>{let fr=$('#fsf');if(!fr){fr=document.createElement('iframe');fr.name='fsf';fr.id='fsf';fr.hidden=true;document.body.appendChild(fr)}
     const fm=document.createElement('form');fm.method='POST';fm.action='https://formsubmit.co/'+TO;fm.target='fsf';fm.hidden=true;
     Object.entries(Object.assign({},d,{_captcha:'false'})).forEach(([k,val])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=val;fm.appendChild(i)});
     document.body.appendChild(fm);let x=false;const end=()=>{if(x)return;x=true;fm.remove();res('frame')};fr.onload=end;setTimeout(end,6000);fm.submit()})}
-  function fin(how){f.hidden=true;const d=$('#done');d.hidden=false;if(how==='frame')$('#doneTxt').innerHTML='הפנייה נשלחה. אם לא חזרנו אליכם תוך יומיים, כתבו ל־<a href="mailto:'+TO+'" dir="ltr" style="text-decoration:underline">'+TO+'</a>';d.focus()}
+  function mailto(d){const body=Object.entries(d).filter(([k])=>k[0]!=='_').map(([k,v])=>k+': '+v).join('\n');return 'mailto:'+TO+'?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(body)}
+  function fin(how,data){f.hidden=true;const d=$('#done');d.hidden=false;if(how==='frame')$('#doneTxt').innerHTML='הפנייה נשלחה. אם לא חזרנו אליכם תוך יומיים, אפשר <a href="'+mailto(data)+'" style="text-decoration:underline">לשלוח את הפרטים גם במייל</a>.';d.focus()}
 })();
 
 /* ---------- Desktop: separate screens, fit to the window, wheel / keys / links ---------- */
