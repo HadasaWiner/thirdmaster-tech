@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow"><!-- review: remove when the site is approved for indexing -->
 <meta name="theme-color" content="#f7f5ef">
 <title>המאסטר השלישי | Enterprise — מהפכה בשיטת העבודה</title>
-<meta name="description" content="ייעוץ לתכנון מחדש של שיטות עבודה ארגוניות בעידן הבינה המלאכותית: מתודולוגיות עבודה המשלבות את יכולות ה־AI, המומחיות האנושית והידע הארגוני.">
+<meta name="description" content="ייעוץ וארכיטקטורת AI לארגונים עתירי ידע, מערכות מורכבות ורגולציה: תכנון מחדש של שיטות העבודה הארגוניות, כך שכל בעל תפקיד עובד מהר יותר, ברמה גבוהה יותר ועם מלוא האחריות המקצועית.">
 <link rel="icon" href="../brand/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,11 +15,11 @@
 /* ============================================================
    The Third Master — Enterprise
    Brand of www.thirdmaster.com: paper, ink, orange accent, Heebo, ring mark.
-   Seven screens, one idea each.
+   One idea per screen.
    ============================================================ */
 :root{
   --paper:#f7f5ef;--paper-2:#efece3;--ink:#171a18;--dark:#1c201e;--dark-2:#262b28;--muted:#6d706a;--line:#d9d7ce;--line-dark:#3a403c;
-  --accent:#fc693f;--accent-ink:#b9472c;--green:#d9eec3;--green-ink:#2f5a26;--white:#fffdf7;--on-dark:#c3cac3;
+  --accent:#fc693f;--accent-ink:#b9472c;--tint:#fff1ea;--green:#d9eec3;--green-ink:#2f5a26;--white:#fffdf7;--on-dark:#c3cac3;--ai:#8d918a;
   --font:"Heebo","Noto Sans Hebrew",Arial,sans-serif;
   --fs-hero:clamp(48px,6.6vw,116px);--fs-h2:clamp(32px,4vw,64px);--fs-lead:clamp(17px,1.35vw,21px);
   --gutter:clamp(20px,5vw,96px);--max:1440px;--hh:76px;--ease:cubic-bezier(.2,.7,.2,1);
@@ -34,21 +34,26 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:in
 .en{direction:ltr;unicode-bidi:isolate}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 section{position:relative}
-.sec{padding:clamp(80px,10vw,150px) 0}
+.sec{padding:clamp(72px,9vw,140px) 0}
+.alt{background:var(--paper-2)}
 .dark{background:var(--dark);color:var(--white)}
 .label{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;direction:ltr;text-align:right;color:var(--muted)}
 .dark .label{color:#9aa39b}
 .label b{color:var(--accent);font-weight:800}
 h2{font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.04em;font-weight:800;margin-top:18px;max-width:20ch}
 h2 em{font-style:normal;color:var(--accent)}
+.sub{font-size:clamp(19px,1.7vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1.35;margin-top:14px;color:#4a4f48}
+.dark .sub{color:var(--on-dark)}
 .lead{font-size:var(--fs-lead);line-height:1.75;color:#4a4f48;max-width:640px}
 .dark .lead{color:var(--on-dark)}
+.close-line{font-size:clamp(22px,2.4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.close-line span{color:var(--accent)}
 .btn{display:inline-flex;align-items:center;gap:14px;border:0;border-radius:50px;padding:17px 28px;font-weight:800;font-size:15.5px;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
 .btn-ink{background:var(--ink);color:#fff;box-shadow:0 4px 0 #999e95}.btn-ink:hover{transform:translateY(3px);box-shadow:0 1px 0 #999e95}
 .btn-accent{background:var(--accent);color:var(--ink);box-shadow:0 4px 0 var(--accent-ink)}.btn-accent:hover{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-ink)}
 .btn-line{background:transparent;border:1px solid #b9bcb3;padding:16px 24px}.btn-line:hover{background:var(--paper-2)}
 .illus{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:7px;font-weight:600}
-.illus:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.illus:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
@@ -61,77 +66,198 @@ h2 em{font-style:normal;color:var(--accent)}
 .brand-txt{display:flex;flex-direction:column;line-height:1.1;gap:4px}
 .brand-txt b{font-size:18px;font-weight:900;letter-spacing:-.6px}.brand-txt b i{font-style:normal;color:var(--accent)}
 .brand-txt small{font-family:Arial,sans-serif;font-size:8.5px;letter-spacing:1.7px;direction:ltr;text-align:right;font-weight:700;color:var(--muted)}
-.nav{display:flex;gap:clamp(12px,1.7vw,28px)}
+.nav{display:flex;gap:clamp(12px,1.4vw,24px)}
 .nav a{font-size:13.5px;font-weight:600;color:#797a74;padding:10px 0;position:relative;white-space:nowrap;transition:color .2s}
 .nav a:hover,.nav a.on{color:var(--ink)}
 .nav a.on:after{content:"";position:absolute;bottom:3px;right:0;left:0;height:2px;background:var(--accent)}
 .hdr .btn{padding:12px 20px;font-size:13.5px;box-shadow:none}.hdr .btn:hover{transform:none;background:#3b433e}
 .menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:none;font-size:19px;flex-shrink:0}
-.drawer{display:none;position:absolute;top:calc(var(--hh) - 4px);left:16px;right:16px;background:#fffef9;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px #171a1824}
+.drawer{display:none;position:absolute;top:calc(var(--hh) - 4px);left:16px;right:16px;background:#fffef9;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px #171a1824;max-height:calc(100vh - 100px);overflow:auto}
 .drawer.show{display:flex;flex-direction:column}
-.drawer a{padding:13px 14px;border-bottom:1px solid #ecebe5;font-weight:700;font-size:15px}.drawer a:last-child{border:0}
+.drawer a{padding:12px 14px;border-bottom:1px solid #ecebe5;font-weight:700;font-size:15px}.drawer a:last-child{border:0}
 
-/* ---------- 01 Hero ---------- */
-.hero{padding:clamp(56px,8vw,112px) 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,96px);align-items:center}
-.hero h1{font-size:var(--fs-hero);line-height:.98;letter-spacing:-.05em;font-weight:900;margin:24px 0 24px}
+/* ---------- Hero ---------- */
+.hero{padding:clamp(56px,8vw,112px) 0 clamp(40px,5vw,64px)}
+.pre{display:inline-block;font-size:clamp(14px,1.15vw,18px);font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:5px;margin-top:22px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(32px,5vw,96px);align-items:end}
+.hero h1{font-size:var(--fs-hero);line-height:.98;letter-spacing:-.05em;font-weight:900;margin:clamp(18px,3vh,32px) 0 clamp(16px,2.6vh,26px)}
 .hero h1 .dot{color:var(--accent)}
-.hero-sub{font-size:clamp(21px,2vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.3;margin-bottom:22px;max-width:22ch}
-.hero-sub span{color:var(--accent-ink)}
-.hero .lead{margin-bottom:36px}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-.ring svg{width:100%;height:auto;display:block;max-width:560px;margin-inline:auto 0}
-.ring .seg{transition:transform 1.4s var(--ease)}
-.ring .arc{fill:none;stroke-width:40}
+.tri{font-size:clamp(19px,1.8vw,29px);font-weight:700;letter-spacing:-.02em;line-height:1.4;display:flex;flex-wrap:wrap;gap:0 14px}
+.tri span:nth-child(2){color:var(--muted)}.tri span:nth-child(3){color:var(--accent-ink)}
+.hero .lead{margin-bottom:30px;font-size:clamp(17px,1.3vw,20px)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.domains{margin-top:clamp(32px,6vh,72px);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 0;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.domains li+li:before{content:"·";margin:0 14px;color:var(--accent)}
+
+/* ---------- Challenge ---------- */
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center;margin-top:clamp(20px,3.4vh,44px)}
+.ch .lead+.lead{margin-top:14px}
+.cx{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--white)}
+.cx li{padding:clamp(18px,3vh,32px) 24px;min-height:clamp(108px,15vh,150px);display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .6s}
+.cx li:nth-child(odd){border-left:1px solid var(--line)}
+.cx li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.cx li:nth-child(even){align-items:flex-end;text-align:left}
+.cx li:nth-child(n+3){justify-content:flex-end}
+.cx li b{font-size:clamp(17px,1.4vw,21px);font-weight:800;line-height:1.3}
+.cx li span{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);direction:ltr;text-align:right}
+.cx li:nth-child(even) span{text-align:left}
+.cx li:nth-child(odd){padding-left:clamp(70px,6vw,90px)}.cx li:nth-child(even){padding-right:clamp(70px,6vw,90px)}
+.cxw{position:relative}
+.cxw .core{position:absolute;inset:0;margin:auto;width:clamp(112px,9.5vw,140px);height:clamp(112px,9.5vw,140px);border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:800;line-height:1.3;box-shadow:0 0 0 10px var(--white),0 0 0 11px var(--line);opacity:0;transform:scale(.8);transition:all .6s var(--ease)}
+.in .cx li,.cxw.in .core{opacity:1;transform:none}
+.cx li:nth-child(2){transition-delay:.15s}.cx li:nth-child(3){transition-delay:.3s}.cx li:nth-child(4){transition-delay:.45s}
+.ch-close{margin-top:clamp(24px,4.4vh,56px);border-top:2px solid var(--ink);padding-top:clamp(14px,2.4vh,24px);max-width:none}
+
+/* ---------- Operating model: two models ---------- */
+.models{margin-top:clamp(22px,3.6vh,44px);display:grid;gap:clamp(14px,2.2vh,22px)}
+.model{border:1px solid var(--line);background:var(--white);padding:clamp(14px,2.2vh,22px) 22px}
+.model.ours{border:1.5px solid var(--ink)}
+.model-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:clamp(10px,1.6vh,14px)}
+.model-h b{font-size:18px;font-weight:800}
+.model-h span{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);direction:ltr}
+.lanes{display:grid;grid-template-columns:96px repeat(3,minmax(0,1fr)) 170px;gap:6px 0;align-items:stretch}
+.lanes .who{font-size:13px;font-weight:800;align-self:center;color:var(--muted)}
+.cell{min-height:44px;display:flex;align-items:center;padding:8px 14px;font-size:14.5px;font-weight:600;line-height:1.35}
+.cell.gap{position:relative}
+.cell.gap:after{content:"";position:absolute;right:8px;left:8px;top:50%;border-top:1.5px dashed #c9c6bb}
+.cell.h{background:var(--paper);border:1px solid var(--line)}
+.cell.a{background:#e7e8e3;border:1px solid #cfd1ca;color:#3e423d}
+.cell.span{grid-column:span 3}
+.cell.H{background:var(--ink);color:#fff;justify-content:space-between;gap:10px}
+.cell.H i{display:flex;gap:clamp(30px,5vw,90px);margin-inline-start:auto}
+.cell.H i em{width:12px;height:12px;transform:rotate(45deg);background:var(--accent);display:block}
+.cell.A{background:var(--tint);border:1px solid #ffc9b8;color:var(--accent-ink)}
+.out{grid-row:span 2;margin-right:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:800;padding:10px;border:1px solid var(--line);color:var(--muted)}
+.ours .out{background:var(--green);border-color:#a9c98d;color:var(--green-ink)}
+.lanes .cell{opacity:0;transition:opacity .5s}
+.in .lanes .cell{opacity:1}
+.in .lanes .cell:nth-of-type(3){transition-delay:.2s}
+.model-note{margin-top:clamp(16px,2.6vh,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
+.model-note p:first-child{font-size:clamp(18px,1.5vw,23px);font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.model-note p:last-child{font-size:15px;color:var(--muted);line-height:1.65}
+
+/* ---------- Operating model: lifecycle ---------- */
+.lifecycle{margin-top:clamp(24px,4vh,52px);display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr);align-items:stretch}
+.role{border-top:2px solid var(--ink);padding-top:clamp(12px,2vh,20px);display:flex;flex-direction:column;opacity:0;transform:translateY(10px);transition:all .6s var(--ease)}
+.role small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted);direction:ltr;text-align:right}
+.role h3{font-size:clamp(20px,1.7vw,26px);font-weight:800;letter-spacing:-.025em;margin:6px 0 8px;line-height:1.2}
+.role h3 span{color:var(--accent)}
+.role p{font-size:15px;color:#4a4f48;line-height:1.6;flex:1}
+.duo{margin-top:clamp(12px,2vh,18px);border:1px solid var(--line);background:var(--white)}
+.duo div{display:grid;grid-template-columns:12px 1fr;gap:10px;align-items:baseline;padding:8px 12px;font-size:13px;line-height:1.4}
+.duo div+div{border-top:1px solid var(--line)}
+.duo i{width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateY(1px)}
+.duo div+div i{background:transparent;border:2px solid var(--accent)}
+.duo b{font-weight:800}
+.handoff{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;transition:opacity .6s}
+.handoff span{font-size:11.5px;font-weight:700;color:var(--accent-ink);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.handoff i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-style:normal;font-weight:800;font-size:14px}
+.in .role,.in .handoff{opacity:1;transform:none}
+.lifecycle>:nth-child(2){transition-delay:.25s}.lifecycle>:nth-child(3){transition-delay:.4s}.lifecycle>:nth-child(4){transition-delay:.65s}.lifecycle>:nth-child(5){transition-delay:.8s}.lifecycle>:nth-child(6){transition-delay:1.05s}.lifecycle>:nth-child(7){transition-delay:1.2s}
+.lc-close{margin-top:clamp(22px,4vh,48px);display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.lc-close p:last-child{font-size:14px;color:var(--muted);max-width:44ch}
+
+/* ---------- The third master: three partners ---------- */
+.master{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,88px);align-items:center}
+.master .lead{margin-top:22px}
+.partners{margin-top:26px;border-top:1px solid var(--line)}
+.partners li{display:grid;grid-template-columns:22px 130px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 8px;border-bottom:1px solid var(--line);cursor:default;transition:background .25s}
+.partners li b{font-size:18px;font-weight:800}
+.partners li span{color:#4a4f48;font-size:15.5px}
+.partners li.on{background:var(--white)}
+.sw{width:14px;height:14px;border-radius:50%;display:block;transform:translateY(2px)}
+.sw.s0{background:var(--ink)}.sw.s1{background:var(--ai)}.sw.s2{background:var(--accent)}
+.master-close{margin-top:22px;font-size:clamp(19px,1.6vw,25px);font-weight:800;letter-spacing:-.02em}
+.ring svg{width:100%;height:auto;display:block;max-width:540px;margin-inline:auto 0}
+.seg{transition:transform 1.3s var(--ease),opacity .4s}
+.seg path.arc{fill:none;stroke-width:44;transition:stroke-width .3s}
+.seg.on path.arc{stroke-width:54}
+.ring.dim .seg:not(.on){opacity:.35}
 .ring .lbl{font-size:17px;font-weight:800}
 .ring .lbl-en{font-size:11px;font-weight:700;letter-spacing:.16em;fill:var(--muted)}
 
-/* ---------- 02 Challenge ---------- */
-.ch-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,96px);align-items:start;margin-top:clamp(20px,3.4vh,48px)}
-.ch-grid .lead+.lead{margin-top:14px}
-.qs{margin-top:22px;border-top:1px solid var(--line)}
-.qs li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16.5px;font-weight:600;display:grid;grid-template-columns:26px 1fr;gap:6px}
-.qs li:before{content:"?";color:var(--accent);font-weight:900}
-.paths{display:grid;gap:18px}
-.path{border:1px solid var(--line);background:var(--white);padding:22px 22px 24px}
-.path.ours{border:1.5px solid var(--ink)}
-.path-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
-.path-h b{font-size:17px;font-weight:800}
-.path-h span{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);direction:ltr}
-.chain{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap}
-.chain li{flex:1;position:relative;padding:12px 12px 12px 26px;font-size:14.5px;font-weight:600;line-height:1.4;background:var(--paper);border:1px solid var(--line);margin-left:-1px;opacity:0;transform:translateX(8px);transition:opacity .5s,transform .5s var(--ease)}
-.chain li:not(:last-child):after{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;border-top:1px solid var(--line);border-left:1px solid var(--line);background:inherit;transform:translateY(-50%) rotate(-45deg);z-index:1}
-.in .chain li{opacity:1;transform:none}
-.chain li:nth-child(2){transition-delay:.15s}.chain li:nth-child(3){transition-delay:.3s}.chain li:nth-child(4){transition-delay:.45s}
-.conv li{color:var(--muted)}
-.conv li:last-child{background:#ecebe4}
-.ours li{border-color:#c9ccc2}
-.ours li:not(:last-child):after{border-color:#c9ccc2}
-.ours li:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
-.ours li:nth-child(3){background:#fff3ec;border-color:#ffc9b8}
-.ours li:nth-child(3):after{border-color:#ffc9b8}
-
-/* ---------- 03 Methodology ---------- */
-.mt-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:40px;align-items:end;margin-bottom:clamp(24px,4vh,56px)}
-.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;border-top:2px solid var(--ink)}
-.stage{padding:clamp(18px,2.6vh,28px) clamp(14px,1.4vw,24px) clamp(18px,2.6vh,28px) 0;position:relative;transition:background .3s}
+/* ---------- Methodology ---------- */
+.mt-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:clamp(24px,4vh,52px)}
+.mt-head .lead b{color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.stage{padding:clamp(16px,2.6vh,28px) clamp(14px,1.4vw,24px) clamp(16px,2.6vh,28px) 0;position:relative}
 .stage+.stage{border-right:1px solid var(--line);padding-right:clamp(14px,1.4vw,24px)}
-.stage .n{display:block;font-size:clamp(38px,3.6vw,58px);font-weight:900;letter-spacing:-.05em;line-height:1;color:#c9c6bb;direction:ltr;text-align:right;transition:color .3s}
+.stage .n{display:flex;align-items:baseline;gap:10px;direction:ltr;justify-content:flex-end}
+.stage .n b{font-size:clamp(38px,3.6vw,58px);font-weight:900;letter-spacing:-.05em;line-height:1;color:#c9c6bb;transition:color .3s}
+.stage .n small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
 .stage h3{font-size:clamp(19px,1.6vw,24px);font-weight:800;letter-spacing:-.02em;margin:14px 0 8px}
 .stage p{font-size:15.5px;color:#4a4f48;line-height:1.65}
-.stage:hover .n,.stage:focus-within .n{color:var(--accent)}
-.stage.res{background:var(--white)}
-.stage.res .n{color:var(--ink)}
-.stage .from{display:block;margin-top:14px;font-size:12px;font-weight:700;color:var(--accent-ink)}
-.mini-arch{margin-top:14px;display:grid;gap:4px}
-.mini-arch i{font-style:normal;display:block;font-size:12.5px;font-weight:600;padding:5px 9px;border:1px solid var(--line);background:var(--paper)}
-.mini-arch i:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
-.mt-close{margin-top:clamp(28px,5vh,64px);font-size:clamp(26px,3.2vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.15}
-.mt-close span{display:block;color:var(--accent)}
+.stage:hover .n b,.stage:focus-within .n b{color:var(--accent)}
+.stage.lev{background:var(--white)}
+.stage.lev .n b{color:var(--ink)}
+.mt-foot{margin-top:clamp(20px,3.4vh,40px);font-size:15px;color:var(--muted)}
+.mt-foot a{color:var(--accent-ink);font-weight:700}
 
-/* ---------- 04 Methodology in action (stand-alone component) ---------- */
-.ia-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(18px,3vh,36px)}
+/* ---------- Leverage: three sources converge ---------- */
+.conv{margin-top:clamp(26px,4.4vh,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,.55fr) minmax(0,.8fr);align-items:center}
+.src{display:grid;gap:12px}
+.src li{border:1px solid var(--line);background:var(--white);padding:clamp(12px,2vh,18px) 20px;opacity:0;transform:translateX(10px);transition:all .6s var(--ease)}
+.src li small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.src li b{font-size:clamp(16px,1.3vw,19px);font-weight:800;line-height:1.35}
+.src li.ours{border-color:var(--ink)}
+.src li.ours small{color:var(--accent)}
+.vend{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.vend span{font-weight:700;letter-spacing:.06em;color:#4a4f48}
+.conv svg{width:100%;height:100%;min-height:220px;display:block}
+.conv path{fill:none;stroke:#b9bcb3;stroke-width:1.6;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.2s var(--ease)}
+.conv path.o{stroke:var(--accent)}
+.res{background:var(--ink);color:#fff;padding:clamp(22px,3.6vh,36px) 26px;opacity:0;transform:scale(.96);transition:all .7s var(--ease) .9s}
+.res small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffb39a;margin-bottom:10px;direction:ltr;text-align:right}
+.res b{font-size:clamp(22px,2vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.in .src li,.in .res{opacity:1;transform:none}
+.conv.in path{stroke-dashoffset:0}
+.src li:nth-child(2){transition-delay:.15s}.src li:nth-child(3){transition-delay:.3s}
+
+/* ---------- Case study (SDD) ---------- */
+.case-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.flow{margin-top:clamp(22px,4vh,48px)}
+.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 0;margin-bottom:clamp(12px,2vh,18px)}
+.phases span{font-size:11px;font-weight:800;letter-spacing:.14em;direction:ltr;text-align:right;color:#9aa39b;border-top:2px solid #4a514c;padding-top:8px;margin-left:10px}
+.phases span b{display:block;font-size:13px;letter-spacing:0;color:#fff;margin-top:2px;font-weight:700;direction:rtl}
+.phases .v{grid-column:span 1;border-color:var(--accent);color:#ffb39a}
+.phases .m{grid-column:span 2}.phases .a{grid-column:span 2}.phases .p{grid-column:span 1}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.steps:before{content:"";position:absolute;top:17px;right:17px;left:17px;height:2px;background:#3a403c}
+.steps .bar{position:absolute;top:17px;right:17px;height:2px;background:var(--accent);width:0;transition:width 2.4s var(--ease)}
+.in .steps .bar{width:calc(100% - 34px)}
+.steps li{position:relative;padding-left:16px;opacity:.25;transition:opacity .5s}
+.in .steps li{opacity:1}
+.steps li:nth-child(3){transition-delay:.4s}.steps li:nth-child(4){transition-delay:.8s}.steps li:nth-child(5){transition-delay:1.2s}.steps li:nth-child(6){transition-delay:1.6s}.steps li:nth-child(7){transition-delay:2s}
+.steps i{width:36px;height:36px;border-radius:50%;background:var(--dark);border:1.6px solid #7b847c;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#c3cac3;position:relative;z-index:1;direction:ltr}
+.steps li:nth-child(2) i{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.steps h3{font-size:clamp(16px,1.3vw,19px);font-weight:800;margin:12px 0 6px;line-height:1.3}
+.steps p{font-size:14px;color:var(--on-dark);line-height:1.6}
+.results{margin-top:clamp(22px,4vh,48px);border-top:1px solid var(--line-dark);padding-top:clamp(14px,2.4vh,22px);display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.results>span{font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffb39a;direction:ltr;padding-top:3px}
+.results li{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:15.5px;font-weight:700;line-height:1.4}
+.results li:before{content:"✓";color:var(--accent);font-weight:900}
+
+/* ---------- Application areas ---------- */
+.ap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,88px);align-items:start;margin-top:clamp(18px,3vh,36px)}
+.ap .lead{margin-top:18px}
+.legend{margin-top:22px;display:grid;gap:8px;font-size:13.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:10px}
+.dot-f,.dot-o{width:11px;height:11px;border-radius:50%;flex-shrink:0;display:inline-block}
+.dot-f{background:var(--ink)}.dot-o{border:2px solid var(--accent)}
+.areas{border-top:2px solid var(--ink)}
+.areas li{display:grid;grid-template-columns:28px minmax(0,.75fr) minmax(0,1.25fr);gap:16px;align-items:baseline;padding:clamp(14px,2.4vh,24px) 0;border-bottom:1px solid var(--line)}
+.areas li .dot-f,.areas li .dot-o{transform:translateY(-2px)}
+.areas h3{font-size:clamp(18px,1.6vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.areas p{font-size:15.5px;color:#4a4f48;line-height:1.6}
+.areas a{color:var(--accent-ink);font-weight:700;white-space:nowrap}
+
+/* ---------- Dynamics 365 illustration (stand-alone component) ---------- */
+.ia-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(14px,2.4vh,26px)}
 .ia-head h2{max-width:22ch}
+.joins{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(12px,2vh,20px);align-items:center}
+.joins>span{font-size:12px;font-weight:800;color:#9aa39b;margin-left:6px}
+.joins li{font-size:13px;font-weight:600;color:#dfe4de;border:1px solid #4a514c;padding:5px 12px;border-radius:30px}
+.joins li:first-child{border-color:var(--accent);color:#fff}
 .ia{border:1px solid var(--line-dark);background:#20241f}
 .ia-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line-dark);flex-wrap:wrap}
 .ia-top b{font-size:15px}
@@ -146,12 +272,12 @@ h2 em{font-style:normal;color:var(--accent)}
 .lc button.past{color:#dfe4de}.lc button.past .d{border-color:var(--accent);color:var(--accent)}
 .lc button[aria-selected="true"]{color:#fff}.lc button[aria-selected="true"] .d{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .lc button.sdd .d:after{content:"SDD";position:absolute;top:-16px;font-size:9px;font-weight:800;letter-spacing:.1em;color:#ffb39a}
-.ia-body{padding:clamp(16px,2.4vh,26px) clamp(18px,2vw,28px)}
-.ia-title{display:flex;align-items:baseline;gap:14px;margin-bottom:clamp(12px,2vh,20px);flex-wrap:wrap}
+.ia-body{padding:clamp(14px,2.2vh,24px) clamp(18px,2vw,28px)}
+.ia-title{display:flex;align-items:baseline;gap:14px;margin-bottom:clamp(10px,1.8vh,18px);flex-wrap:wrap}
 .ia-title small{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent);direction:ltr}
 .ia-title h3{font-size:clamp(21px,1.8vw,28px);font-weight:800;letter-spacing:-.02em}
-.ia-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line-dark);animation:pop .4s var(--ease) both}
-.ia-cols div{padding:16px 18px 18px 0}
+.ia-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-dark);animation:pop .4s var(--ease) both}
+.ia-cols div{padding:14px 18px 16px 0}
 .ia-cols div+div{border-right:1px solid var(--line-dark);padding-right:18px}
 .ia-cols span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#9aa39b;margin-bottom:8px}
 .ia-cols div:nth-child(2) span{color:#ffb39a}
@@ -170,27 +296,25 @@ h2 em{font-style:normal;color:var(--accent)}
 .ia-ctrl button.pri{background:#fff;color:var(--ink);border-color:#fff}
 .ia-ctrl button:disabled{opacity:.3;cursor:default}
 
-/* ---------- 05 Experience ---------- */
-.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center}
-.ex .lead{margin-top:22px}
-.ex-quote{margin-top:28px;font-size:clamp(20px,1.8vw,28px);font-weight:800;letter-spacing:-.025em;line-height:1.35;border-right:3px solid var(--accent);padding-right:18px;max-width:26ch}
-.results{border-top:2px solid var(--ink)}
-.results li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:baseline;padding:clamp(16px,2.6vh,26px) 0;border-bottom:1px solid var(--line);font-size:clamp(19px,1.7vw,27px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
-.results li>span{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.08em;direction:ltr;text-align:right}
+/* ---------- Experience ---------- */
+.pillars{margin-top:clamp(26px,4.4vh,56px);display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.pillar{padding:clamp(18px,3vh,32px) 0 clamp(18px,3vh,32px) clamp(20px,3vw,48px)}
+.pillar+.pillar{border-right:1px solid var(--line);padding-right:clamp(20px,3vw,48px)}
+.pillar small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);direction:ltr;display:block;text-align:right}
+.pillar h3{font-size:clamp(22px,2vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:10px 0 12px}
+.pillar p{font-size:16.5px;color:#4a4f48;line-height:1.7;max-width:46ch}
+.ex-close{margin-top:clamp(22px,4vh,48px);border-right:3px solid var(--accent);padding-right:18px}
 
-/* ---------- 06 Services ---------- */
-.svc{margin-top:clamp(24px,4vh,56px);border-top:2px solid var(--ink)}
-.svc-row{display:grid;grid-template-columns:60px minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.75fr);gap:24px;align-items:baseline;padding:clamp(16px,2.6vh,28px) 0;border-bottom:1px solid var(--line);transition:background .25s}
+/* ---------- Services ---------- */
+.svc{margin-top:clamp(24px,4vh,52px);border-top:2px solid var(--ink)}
+.svc-row{display:grid;grid-template-columns:180px minmax(0,.8fr) minmax(0,1.3fr);gap:24px;align-items:baseline;padding:clamp(16px,2.6vh,28px) 0;border-bottom:1px solid var(--line);transition:background .25s}
 .svc-row:hover{background:var(--white)}
-.svc-row .i{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.08em;direction:ltr;text-align:right}
+.svc-row .i{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.12em;direction:ltr;text-align:right}
 .svc-row h3{font-size:clamp(20px,1.8vw,28px);font-weight:800;letter-spacing:-.025em;line-height:1.2}
 .svc-row p{font-size:16px;color:#4a4f48;line-height:1.65}
-.svc-row .out{font-size:14.5px;font-weight:700;border-right:2px solid var(--accent);padding-right:12px}
-.svc-row .out small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
-.svc-close{margin-top:clamp(22px,3.6vh,48px);font-size:clamp(20px,2vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.3;max-width:34ch}
-.svc-close span{color:var(--accent)}
+.svc-close{margin-top:clamp(22px,3.6vh,44px);font-size:clamp(20px,2vw,32px);max-width:36ch}
 
-/* ---------- 07 Contact ---------- */
+/* ---------- Contact ---------- */
 .final{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,96px);align-items:center}
 .final .lead{margin-top:24px}
 .form{background:var(--dark-2);border:1px solid var(--line-dark);padding:clamp(24px,2.4vw,36px)}
@@ -216,7 +340,7 @@ h2 em{font-style:normal;color:var(--accent)}
 .foot a{text-decoration:underline;text-underline-offset:4px;color:#c3cac3}
 
 /* ---------- Desktop: one screen at a time ---------- */
-.next-link{display:block;align-self:flex-end;margin:0 var(--gutter);padding:14px 0 22px;font-size:14px;font-weight:700;color:var(--accent-ink);white-space:nowrap}
+.next-link{display:block;align-self:flex-end;margin:0 var(--gutter);padding:12px 0 20px;font-size:14px;font-weight:700;color:var(--accent-ink);white-space:nowrap}
 .next-link:hover{text-decoration:underline;text-underline-offset:5px}
 .dark .next-link{color:#ffb39a}
 @media (min-width:1001px){
@@ -224,7 +348,7 @@ h2 em{font-style:normal;color:var(--accent)}
   html.paged body{display:flex;flex-direction:column}
   html.paged .hdr{position:relative;flex-shrink:0}
   html.paged main{flex:1;position:relative;min-height:0}
-  html.paged main>section{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;padding:clamp(20px,3.6vh,48px) 0 0!important}
+  html.paged main>section{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;padding:clamp(18px,3.4vh,44px) 0 0!important}
   html.paged main>section.active{display:flex;animation:pg .45s var(--ease) both}
   html.paged main>section>.wrap{margin-block:auto;width:100%}
   html.paged .foot{display:none}
@@ -235,28 +359,57 @@ h2 em{font-style:normal;color:var(--accent)}
 @keyframes pg{from{opacity:.4;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1240px){.nav{display:none}.menu-btn{display:block}}
+@media (max-width:1380px){.nav{display:none}.menu-btn{display:block}.hdr .btn{margin-inline-start:auto}}
 @media (max-width:1000px){
   .next-link{display:none}
-  .hero-grid,.ch-grid,.mt-head,.ex,.final{grid-template-columns:1fr}
+  .hero-grid,.ch,.mt-head,.master,.case-head,.ap,.final,.model-note{grid-template-columns:1fr}
   .ring{max-width:440px;width:100%;margin:0 auto}
+  .lanes{grid-template-columns:72px repeat(3,minmax(0,1fr))}
+  .out{grid-column:2 / -1;grid-row:auto;margin:6px 0 0;order:1}
+  .lifecycle{grid-template-columns:1fr}
+  .handoff{flex-direction:row;padding:10px 0}
+  .handoff span{writing-mode:horizontal-tb;transform:none}
+  .handoff i{transform:rotate(-90deg)}
   .stages{grid-template-columns:1fr 1fr}
   .stage:nth-child(3){border-right:0;padding-right:0}
   .stage:nth-child(n+3){border-top:1px solid var(--line)}
+  .conv{grid-template-columns:1fr}
+  .conv svg{display:none}
+  .res{margin-top:12px}
+  .phases{display:none}
+  .steps{grid-template-columns:1fr;gap:18px}
+  .steps:before{top:17px;bottom:17px;right:17px;left:auto;width:2px;height:auto}
+  .steps .bar{display:none}
+  .steps li{display:grid;grid-template-columns:36px 1fr;gap:0 14px;padding:0}
+  .steps h3{margin:6px 0 4px}.steps p{grid-column:2}
+  .results{grid-template-columns:1fr 1fr}
+  .results>span{grid-column:1 / -1}
+  .areas li{grid-template-columns:22px 1fr}
+  .areas p{grid-column:2}
   .lc b{display:none}
   .ia-cols{grid-template-columns:1fr}
   .ia-cols div,.ia-cols div+div{padding:14px 0;border-right:0}
   .ia-cols div+div{border-top:1px solid var(--line-dark)}
-  .svc-row{grid-template-columns:44px 1fr;row-gap:8px}
-  .svc-row p,.svc-row .out{grid-column:2}
+  .pillars{grid-template-columns:1fr}
+  .pillar,.pillar+.pillar{padding:20px 0;border-right:0}
+  .pillar+.pillar{border-top:1px solid var(--line)}
+  .svc-row{grid-template-columns:1fr;row-gap:6px}
 }
 @media (max-width:640px){
-  .chain{flex-direction:column}
-  .chain li{margin:0 0 -1px;padding:11px 14px}
-  .chain li:not(:last-child):after{left:50%;top:auto;bottom:-9px;transform:translateX(-50%) rotate(-135deg)}
+  .cx li{padding:16px 14px;min-height:118px}
+  .cxw .core{width:96px;height:96px;font-size:12px;box-shadow:0 0 0 6px var(--white),0 0 0 7px var(--line)}
+  .cx li b{font-size:15px}
+  .lanes{grid-template-columns:1fr 1fr 1fr}
+  .lanes .who{grid-column:1 / -1;margin-top:6px}
+  .out{grid-column:1 / -1}
+  .cell{font-size:13px;padding:8px 10px}
+  .cell.H i{display:none}
   .stages{grid-template-columns:1fr}
   .stage,.stage+.stage{border-right:0;padding-right:0;border-top:1px solid var(--line)}
   .stage:first-child{border-top:0}
+  .partners li{grid-template-columns:22px 1fr}
+  .partners li span{grid-column:2}
+  .results{grid-template-columns:1fr}
   .hero-actions .btn{width:100%;justify-content:center}
   .g2{grid-template-columns:1fr}
   .hdr .btn{padding:9px 12px;font-size:12.5px}.hdr .wrap{gap:8px}.brand{gap:9px}
@@ -264,12 +417,13 @@ h2 em{font-style:normal;color:var(--accent)}
   .l-long{display:none}
   .ring .lbl{font-size:22px}.ring .lbl-en{font-size:14px}
   .ia-foot{flex-direction:column;align-items:stretch}.ia-ctrl button{flex:1}
+  .domains{font-size:12px;letter-spacing:.08em}
 }
 .l-short{display:none}
 @media (max-width:640px){.l-short{display:inline}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
-  *,*:before,*:after{animation:none!important;transition-duration:.001ms!important}
+  *,*:before,*:after{animation:none!important;transition-duration:.001ms!important;transition-delay:0s!important}
 }
 </style>
 </head>
@@ -282,101 +436,249 @@ h2 em{font-style:normal;color:var(--accent)}
       <span class="brand-txt"><b>המאסטר השלישי<i>.</i></b><small>THE THIRD MASTER / ENTERPRISE</small></span>
     </a>
     <nav class="nav" aria-label="ניווט ראשי">
-      <a href="#home">ראשי</a><a href="#challenge">האתגר</a><a href="#methodology">המתודולוגיה</a><a href="#in-action">המתודולוגיה בפעולה</a><a href="#experience">הניסיון שלנו</a><a href="#services">שירותים</a><a href="#contact">יצירת קשר</a>
+      <a href="#home">ראשי</a><a href="#challenge">האתגר</a><a href="#model">תפיסת העבודה</a><a href="#methodology">המתודולוגיה</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#services">שירותים</a><a href="#contact">יצירת קשר</a>
     </nav>
-    <a class="btn btn-ink" href="#contact"><span class="l-long">תיאום פגישת ייעוץ</span><span class="l-short">פגישת ייעוץ</span></a>
+    <a class="btn btn-ink" href="#contact"><span class="l-long">תיאום פגישת היכרות</span><span class="l-short">פגישת היכרות</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer">☰</button>
   </div>
   <nav class="drawer" id="drawer" aria-label="ניווט">
-    <a href="#home">ראשי</a><a href="#challenge">האתגר</a><a href="#methodology">המתודולוגיה</a><a href="#in-action">המתודולוגיה בפעולה</a><a href="#experience">הניסיון שלנו</a><a href="#services">שירותים</a><a href="#contact">יצירת קשר</a>
+    <a href="#home">ראשי</a><a href="#challenge">האתגר</a><a href="#model">תפיסת העבודה</a><a href="#methodology">המתודולוגיה</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#services">שירותים</a><a href="#contact">יצירת קשר</a>
   </nav>
 </header>
 
 <main>
 
-<!-- ======================= 01 · HERO ======================= -->
+<!-- ======================= HERO ======================= -->
 <section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="label rv"><b>THE THIRD MASTER</b> / ENTERPRISE</span>
-      <h1 class="rv">מהפכה בשיטת העבודה<span class="dot">.</span></h1>
-      <p class="hero-sub rv">לא רק להטמיע AI. <span>לתכנן מחדש את הדרך שבה הארגון עובד.</span></p>
-      <p class="lead rv">המאסטר השלישי מלווה ארגונים בתכנון ובהטמעה של מתודולוגיות עבודה המשלבות את יכולות הבינה המלאכותית, המומחיות האנושית והידע הארגוני — לכדי תהליך עבודה מקצועי, שיטתי ומבוקר.</p>
-      <div class="hero-actions rv">
-        <a class="btn btn-accent" href="#contact">תיאום פגישת ייעוץ <span aria-hidden="true">↖</span></a>
-        <a class="btn btn-line" href="#methodology">להכיר את המתודולוגיה</a>
+  <div class="wrap">
+    <span class="label rv"><b>THE THIRD MASTER</b> / ENTERPRISE</span>
+    <p class="pre rv">ייעוץ וארכיטקטורת AI לארגונים עתירי ידע, מערכות מורכבות ורגולציה</p>
+    <div class="hero-grid">
+      <div>
+        <h1 class="rv">מהפכה בשיטת העבודה<span class="dot">.</span></h1>
+        <p class="tri rv"><span>היכולות של הבינה.</span><span>החשיבה של המומחה.</span><span>העוצמה של הארגון.</span></p>
+      </div>
+      <div>
+        <p class="lead rv">אנחנו מתכננים מחדש את שיטות העבודה הארגוניות בעידן הבינה המלאכותית — כך שכל בעל תפקיד יוכל לעבוד מהר יותר, להפיק תוצרים ברמה מקצועית גבוהה יותר ולשמור על מלוא האחריות המקצועית שלו.</p>
+        <div class="hero-actions rv">
+          <a class="btn btn-accent" href="#contact">תיאום פגישת היכרות <span aria-hidden="true">↖</span></a>
+          <a class="btn btn-line" href="#methodology">להכיר את המתודולוגיה</a>
+        </div>
       </div>
     </div>
-    <figure class="ring rv" id="ring" aria-label="שלושה רכיבים — המומחיות האנושית, יכולות הבינה המלאכותית והידע הארגוני — מתחברים לשיטת עבודה אחת">
-      <svg viewBox="-60 20 640 540" id="ringSvg" direction="ltr"></svg>
+    <ul class="domains rv" aria-label="תחומי התמחות"><li>בנקאות</li><li>ביטוח</li><li>מערכות ליבה</li><li><span class="en">Enterprise</span></li></ul>
+  </div>
+</section>
+
+<!-- ======================= THE CHALLENGE ======================= -->
+<section class="sec alt" id="challenge">
+  <div class="wrap">
+    <span class="label rv"><b>01</b> / THE CHALLENGE</span>
+    <h2 class="rv">לא כל מה שהבינה יכולה לעשות, <em>נכון להעביר לאחריותה.</em></h2>
+    <div class="ch">
+      <div class="rv">
+        <p class="lead">בארגונים מורכבים, כל החלטה מקצועית נשענת על ידע עסקי, מערכות קיימות, רגולציה ושיקול דעת שנבנה לאורך שנים.</p>
+        <p class="lead">כאשר הבינה מקבלת החלטות במקום איש המקצוע, הוא עלול למצוא את עצמו משקיע זמן רב בבדיקה ובתיקון של תוצרים שלא היה שותף לגיבושם.</p>
+      </div>
+      <div class="anim cxw" aria-label="ארבעה מאפיינים של מורכבות ארגונית סביב החלטה מקצועית">
+        <ul class="cx">
+          <li><span>CORE SYSTEMS</span><b>מערכות ליבה קיימות</b></li>
+          <li><span>EXPERTISE</span><b>ידע ומומחיות עסקית</b></li>
+          <li><span>REGULATION</span><b>רגולציה ובקרות</b></li>
+          <li><span>DEPENDENCIES</span><b>תלויות והשפעות רוחביות</b></li>
+        </ul>
+        <div class="core" aria-hidden="true">החלטה<br>מקצועית</div>
+      </div>
+    </div>
+    <p class="close-line ch-close rv">האתגר הוא לא רק להכניס <span class="en">AI</span> לתהליך העבודה, <span>אלא להגדיר נכון את מקומו בתהליך.</span></p>
+  </div>
+</section>
+
+<!-- ======================= OPERATING MODEL · two models ======================= -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <span class="label rv"><b>02</b> / THE OPERATING MODEL</span>
+    <h2 class="rv">שיטת עבודה חדשה. <em>אחריות מקצועית ברורה.</em></h2>
+    <p class="sub rv">כל בעל תפקיד נשאר בגזרתו. יכולות העבודה שלו משתנות.</p>
+    <div class="models anim">
+      <div class="model">
+        <div class="model-h"><b>מודל אוטונומי</b><span>AUTONOMOUS MODEL</span></div>
+        <div class="lanes">
+          <span class="who">איש המקצוע</span>
+          <span class="cell h">מגדיר משימה</span><span class="cell gap" aria-hidden="true"></span><span class="cell h">בודק את התוצאה</span>
+          <span class="out">תוצאה שנבדקת בסוף</span>
+          <span class="who en" style="text-align:right">AI</span>
+          <span class="cell gap" aria-hidden="true"></span><span class="cell a">מנתחת, מתכננת ומבצעת</span><span class="cell gap" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="model ours">
+        <div class="model-h"><b>מודל המאסטר השלישי</b><span>THE THIRD MASTER MODEL</span></div>
+        <div class="lanes">
+          <span class="who">איש המקצוע</span>
+          <span class="cell H span">מוביל את התהליך ומחליט לאורך הדרך<i aria-hidden="true"><em></em><em></em><em></em></i></span>
+          <span class="out">תוצר מקצועי מבוקר</span>
+          <span class="who en" style="text-align:right">AI</span>
+          <span class="cell A span">מלווה אותו לאורך העבודה באמצעות מומחיות מקצועית מובנית</span>
+        </div>
+      </div>
+    </div>
+    <div class="model-note rv">
+      <p>האדם אינו רק גורם מאשר בסוף התהליך — הוא שותף פעיל בקבלת ההחלטות לאורך כל הדרך.</p>
+      <p>מודלים אוטונומיים מתאימים למשימות רבות. בתהליכים מקצועיים מורכבים, שבהם האחריות חייבת להישאר אצל איש המקצוע, נדרש מודל שבו הבינה מלווה ולא מחליפה.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OPERATING MODEL · lifecycle ======================= -->
+<section class="sec alt" id="lifecycle">
+  <div class="wrap">
+    <span class="label rv"><b>02</b> / THE OPERATING MODEL · ACROSS THE ORGANIZATION</span>
+    <h2 class="rv">כך זה נראה <em>לאורך מחזור החיים.</em></h2>
+    <div class="lifecycle anim" role="list">
+      <div class="role" role="listitem"><small>SYSTEMS ANALYSIS</small><h3>ניתוח מערכות <span class="en">+ AI</span></h3><p>תחקור, ניתוח דרישות, בחינת חלופות והפקת אפיון.</p>
+        <div class="duo"><div><i></i><span><b>המאפיין</b> — אחריות וסמכות</span></div><div><i></i><span><b class="en">AI</b> — מלווה ומאיצה</span></div></div></div>
+      <div class="handoff" aria-label="מעביר: אפיון"><span>אפיון</span><i>←</i></div>
+      <div class="role" role="listitem"><small>ARCHITECTURE</small><h3>ארכיטקטורה <span class="en">+ AI</span></h3><p>בחינת פתרונות, ניתוח השפעות וקבלת החלטות טכנולוגיות.</p>
+        <div class="duo"><div><i></i><span><b>הארכיטקט</b> — אחריות וסמכות</span></div><div><i></i><span><b class="en">AI</b> — מלווה ומאיצה</span></div></div></div>
+      <div class="handoff" aria-label="מעביר: החלטות ארכיטקטוניות"><span>החלטות ארכיטקטוניות</span><i>←</i></div>
+      <div class="role" role="listitem"><small>DEVELOPMENT</small><h3>פיתוח <span class="en">+ AI</span></h3><p>תכנון ומימוש בהתאם לאפיון ולהחלטות הארכיטקטוניות.</p>
+        <div class="duo"><div><i></i><span><b>המפתח</b> — אחריות וסמכות</span></div><div><i></i><span><b class="en">AI</b> — מלווה ומאיצה</span></div></div></div>
+      <div class="handoff" aria-label="מעביר: מימוש"><span>מימוש</span><i>←</i></div>
+      <div class="role" role="listitem"><small>QUALITY ASSURANCE</small><h3>בקרת איכות <span class="en">+ AI</span></h3><p>תכנון בדיקות, זיהוי פערים ובחינת התוצרים.</p>
+        <div class="duo"><div><i></i><span><b>הבודק</b> — אחריות וסמכות</span></div><div><i></i><span><b class="en">AI</b> — מלווה ומאיצה</span></div></div></div>
+    </div>
+    <div class="lc-close rv">
+      <p class="close-line">כל בעל תפקיד נשאר בגזרתו. <span>כל הארגון מתקדם.</span></p>
+      <p>התוצרים עוברים בין בעלי התפקידים — לא סוכן מרכזי אחד שמבצע את כל התהליך.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OPERATING MODEL · the three partners ======================= -->
+<section class="sec" id="master">
+  <div class="wrap master">
+    <div>
+      <span class="label rv"><b>02</b> / THE THIRD MASTER</span>
+      <h2 class="rv">שלושה שותפים. <em>מאסטר שלישי.</em></h2>
+      <p class="lead rv">בכל אחד מהשלבים, העבודה נשענת על שלושה שותפים — וכל אחד מהם מביא את מה שרק הוא יכול להביא.</p>
+      <ul class="partners rv" id="partners">
+        <li tabindex="0"><i class="sw s0"></i><b>איש המקצוע</b><span>מומחיות, שיקול דעת ואחריות.</span></li>
+        <li tabindex="0"><i class="sw s1"></i><b class="en" style="text-align:right">AI</b><span>יכולות ניתוח, חשיבה וביצוע.</span></li>
+        <li tabindex="0"><i class="sw s2"></i><b class="en" style="text-align:right">Skill</b><span>מומחיות ושיטת עבודה מובנית.</span></li>
+      </ul>
+      <p class="master-close rv">שלושתם יחד יוצרים את המאסטר השלישי.</p>
+    </div>
+    <figure class="ring rv" id="ring" aria-label="שלושה רכיבים — איש המקצוע, AI וסקיל — מתחברים יחד למאסטר השלישי">
+      <svg viewBox="-60 20 640 540" id="ringSvg"></svg>
     </figure>
   </div>
 </section>
 
-<!-- ======================= 02 · THE CHALLENGE ======================= -->
-<section class="sec" id="challenge" style="background:var(--paper-2)">
-  <div class="wrap">
-    <span class="label rv"><b>02</b> / THE CHALLENGE</span>
-    <h2 class="rv">כלי העבודה השתנו. <em>האם שיטת העבודה השתנתה?</em></h2>
-    <div class="ch-grid">
-      <div class="rv">
-        <p class="lead">ארגונים רבים כבר משלבים בינה מלאכותית בתהליכי העבודה שלהם. אבל הוספת AI לתהליך קיים אינה בהכרח ממצה את הפוטנציאל שלו.</p>
-        <p class="lead"><b style="color:var(--ink)">השינוי המשמעותי מתחיל כאשר בוחנים מחדש את התהליך עצמו:</b></p>
-        <ul class="qs">
-          <li>כיצד נכון לעבוד בעידן ה־AI?</li>
-          <li>כיצד מחלקים אחריות בין אנשי המקצוע לבינה?</li>
-          <li>איזה ידע הבינה צריכה כדי לפעול בהתאם לסטנדרטים הארגוניים?</li>
-          <li>כיצד מגדירים תוצרים, בקרות ונקודות החלטה?</li>
-          <li>כיצד הופכים יכולת אישית ליכולת ארגונית?</li>
-        </ul>
-      </div>
-      <div class="paths rv" id="paths">
-        <div class="path conv">
-          <div class="path-h"><b>הגישה המקובלת</b><span>ADD A TOOL</span></div>
-          <ol class="chain"><li>תהליך קיים</li><li>הוספת כלי AI</li><li>שיפור משימות נקודתיות</li></ol>
-        </div>
-        <div class="path ours">
-          <div class="path-h"><b>גישת המאסטר השלישי</b><span>REDESIGN THE WORK</span></div>
-          <ol class="chain"><li>בחינה מחדש של התהליך</li><li>הגדרת מתודולוגיה</li><li>ארכיטקטורת AI מותאמת</li><li>יכולת ארגונית חדשה</li></ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 03 · THE METHODOLOGY ======================= -->
-<section class="sec" id="methodology">
+<!-- ======================= THE METHODOLOGY ======================= -->
+<section class="sec alt" id="methodology">
   <div class="wrap">
     <div class="mt-head">
       <div>
         <span class="label rv"><b>03</b> / THE METHODOLOGY</span>
-        <h2 class="rv">לפני שבונים את הפתרון, <em>מתכננים את שיטת העבודה.</em></h2>
+        <h2 class="rv">מתכננים מחדש. <em>לא מתחילים מאפס.</em></h2>
       </div>
-      <p class="lead rv">ארבעה שלבים. הארכיטקטורה הטכנולוגית מגיעה רק בשלב השלישי — כתוצאה של שני שלבי התכנון שלפניה.</p>
+      <p class="lead rv">אנחנו לא מגיעים עם מתודולוגיה קשיחה או עם ספריית סקילים שחייבים לאמץ. <b>מתחילים בהבנת הארגון ובתכנון שיטת העבודה המתאימה לו — ורק לאחר מכן בוחרים את הפתרונות הטכנולוגיים.</b></p>
     </div>
     <ol class="stages rv">
-      <li class="stage" tabindex="0"><span class="n">01</span><h3>הגדרת שיטת העבודה</h3><p>בחינת תהליכי העבודה, תחומי האחריות, התוצרים המקצועיים, נקודות ההחלטה והסטנדרטים הנדרשים.</p></li>
-      <li class="stage" tabindex="0"><span class="n">02</span><h3>ארכיטקטורת הידע</h3><p>הגדרת הידע העסקי, הטכנולוגי והמקצועי הנדרש לבינה כדי לפעול מתוך הבנה של הארגון.</p></li>
-      <li class="stage res" tabindex="0"><span class="n">03</span><h3>ארכיטקטורת AI</h3><p>תכנון מערך היכולות, המומחים הדיגיטליים ומנגנוני העבודה הנדרשים ליישום המתודולוגיה.</p>
-        <span class="from">← נגזרת משלבים 01–02</span>
-        <div class="mini-arch" aria-hidden="true"><i>אנשי המקצוע</i><i>מומחים דיגיטליים</i><i>הידע הארגוני</i><i>בקרה ואישור אנושי</i></div>
-      </li>
-      <li class="stage" tabindex="0"><span class="n">04</span><h3>הטמעה ובקרה</h3><p>בחינת המתודולוגיה בתהליכים אמיתיים, מדידת תוצאות, שיפור מתמשך והכשרת הצוותים.</p></li>
+      <li class="stage" tabindex="0"><span class="n"><small>DESIGN</small><b>01</b></span><h3>תכנון שיטת העבודה</h3><p>הגדרת תהליכי העבודה, התוצרים המקצועיים, חלוקת האחריות, נקודות ההחלטה והבקרות הנדרשות.</p></li>
+      <li class="stage" tabindex="0"><span class="n"><small>KNOWLEDGE</small><b>02</b></span><h3>ארכיטקטורת הידע</h3><p>הנגשת הידע העסקי והטכנולוגי, המומחיות, התשתיות והסטנדרטים הארגוניים לבינה המלאכותית.</p></li>
+      <li class="stage lev" tabindex="0"><span class="n"><small>LEVERAGE &amp; ADAPT</small><b>03</b></span><h3>מינוף והתאמת יכולות <span class="en">AI</span></h3><p>איתור ובחינת פתרונות מקצועיים הקיימים בשוק, התאמתם לשיטת העבודה הארגונית והשלמת היכולות החסרות.</p></li>
+      <li class="stage" tabindex="0"><span class="n"><small>TRANSFORM</small><b>04</b></span><h3>הטמעה, בקרה ומדידה</h3><p>יישום בתהליכים מקצועיים אמיתיים, ליווי הצוותים, מדידת התוצאות ושיפור מתמשך.</p></li>
     </ol>
-    <p class="mt-close rv">הטכנולוגיה משרתת את המתודולוגיה. <span>המתודולוגיה משרתת את הארגון.</span></p>
   </div>
 </section>
 
-<!-- ======================= 04 · METHODOLOGY IN ACTION ======================= -->
-<section class="sec dark" id="in-action">
+<!-- ======================= THE METHODOLOGY · leverage ======================= -->
+<section class="sec" id="leverage">
+  <div class="wrap">
+    <span class="label rv"><b>03</b> / THE METHODOLOGY · LEVERAGE &amp; ADAPT</span>
+    <h2 class="rv" style="max-width:24ch">ממנפים את מה שכבר קיים. מתאימים את מה שנדרש. <em>בונים רק את מה שחסר.</em></h2>
+    <div class="conv anim">
+      <div>
+        <ul class="src">
+          <li><small>מהשוק</small><b>יכולות <span class="en">AI</span> ומומחיות טכנולוגית הקיימות בשוק</b></li>
+          <li><small>מהארגון</small><b>הידע, המומחיות והסטנדרטים של הארגון</b></li>
+          <li class="ours"><small>מהמאסטר השלישי</small><b>המתודולוגיה והארכיטקטורה של המאסטר השלישי</b></li>
+        </ul>
+        <p class="vend">דוגמאות למקורות של יכולות קיימות: <span class="en">Microsoft · Salesforce · Anthropic · Google · AWS</span><br>השמות מובאים כדוגמה בלבד ואינם מעידים על שותפות עסקית.</p>
+      </div>
+      <svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M200 50 C110 50 90 150 0 150"/><path d="M200 150 L0 150"/><path class="o" d="M200 250 C110 250 90 150 0 150"/>
+      </svg>
+      <div class="res"><small>RESULT</small><b>יכולת עבודה ארגונית חדשה.</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROVEN IN PRACTICE · SDD case study ======================= -->
+<section class="sec dark" id="case">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <span class="label rv"><b>04</b> / PROVEN IN PRACTICE</span>
+        <h2 class="rv">מחזון מקצועי <em>לשינוי שכבר עובד בשטח.</em></h2>
+      </div>
+      <p class="lead rv">שינוי של שיטת העבודה בארגון — מהחזון של פיתוח מונחה אפיון, דרך המתודולוגיה, ועד הארכיטקטורה וההטמעה. בסדר הזה, ולא בסדר ההפוך.</p>
+    </div>
+    <div class="flow anim">
+      <div class="phases" aria-hidden="true">
+        <span class="v">VISION<b>חזון</b></span><span class="m">METHODOLOGY<b>← מתודולוגיה</b></span><span class="a">ARCHITECTURE<b>← ארכיטקטורה</b></span><span class="p">PRACTICE<b>← שטח</b></span>
+      </div>
+      <ol class="steps">
+        <span class="bar" aria-hidden="true"></span>
+        <li><i>01</i><h3>נקודת המוצא</h3><p>הגדרת חזון של פיתוח מונחה אפיון — <span class="en">Spec-Driven Development</span>.</p></li>
+        <li><i>02</i><h3>תכנון לאחור</h3><p>כדי לאפשר פיתוח מונחה אפיון: כיצד צריך להיראות האפיון, מה הוא צריך להכיל ובאילו סטנדרטים עליו לעמוד.</p></li>
+        <li><i>03</i><h3>הגדרה מחדש של עבודת המאפיין</h3><p>תהליך שבו הבינה מלווה את מנתח המערכות בתחקור, בהבנת הצורך, בניתוח המערכת הקיימת, בבחינת חלופות ובהפקת האפיון.</p></li>
+        <li><i>04</i><h3>ארכיטקטורת ידע</h3><p>הנגשת הידע העסקי, האפיוני והטכנולוגי הנדרש לעבודה מקצועית על מערכות קיימות.</p></li>
+        <li><i>05</i><h3>ארכיטקטורת <span class="en">AI</span></h3><p>התאמת היכולות הטכנולוגיות למתודולוגיית העבודה שהוגדרה.</p></li>
+        <li><i>06</i><h3>הטמעה בשטח</h3><p>בחינת התהליך עם אנשי המקצוע, מדידת תוצאות ושיפור המתודולוגיה.</p></li>
+      </ol>
+    </div>
+    <!-- Quantitative results can be added here only once explicitly approved for publication. -->
+    <ul class="results rv" aria-label="תוצאות">
+      <span>RESULTS</span>
+      <li>קיצור משמעותי של זמני האפיון</li>
+      <li>שיפור איכות ואחידות התוצרים</li>
+      <li>שיפור ההתאמה של האפיונים להמשך הפיתוח</li>
+      <li>שמירה על אחריותו המקצועית של מנתח המערכות</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= APPLICATION AREAS ======================= -->
+<section class="sec" id="applications">
+  <div class="wrap ap">
+    <div>
+      <span class="label rv"><b>05</b> / APPLICATION AREAS</span>
+      <h2 class="rv">גם במערכות <em>המורכבות ביותר.</em></h2>
+      <p class="lead rv">המתודולוגיה מתאימה לכל ארגון עתיר ידע. אלה התחומים שבהם היא נבחנה או שבהם היא מתאימה במיוחד.</p>
+      <div class="legend rv"><span><i class="dot-f"></i>ניסיון מעשי</span><span><i class="dot-o"></i>תחום יישום של המתודולוגיה</span></div>
+    </div>
+    <ul class="areas rv">
+      <li><i class="dot-f" title="ניסיון מעשי"></i><h3>בנקאות וביטוח</h3><p>מערכות ליבה פיננסיות, חוקים עסקיים מורכבים, דרישות רגולטוריות ותהליכים המחייבים דיוק ובקרה.</p></li>
+      <li><i class="dot-f" title="ניסיון מעשי"></i><h3>מערכות קיימות ו־<span class="en">Legacy</span></h3><p>עבודה המבוססת על ידע מצטבר, הבנת מערכות קיימות וניתוח השפעות של שינויים.</p></li>
+      <li><i class="dot-f" title="ניסיון מעשי"></i><h3>מחזור חיי הפיתוח הארגוני</h3><p>אפיון, ארכיטקטורה, פיתוח ובקרת איכות במסגרת מתודולוגיה ארגונית מבוססת <span class="en">AI</span>.</p></li>
+      <li><i class="dot-o" title="תחום יישום"></i><h3><span class="en">CRM</span> ופלטפורמות <span class="en">Enterprise</span></h3><p>מינוף יכולות <span class="en">AI</span> מקצועיות הקיימות בפלטפורמות כגון <span class="en">Microsoft Dynamics 365</span> ו־<span class="en">Salesforce</span>, והתאמתן לתהליכי העבודה הארגוניים. <a href="#d365">לדוגמה ←</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= APPLICATION AREAS · Dynamics 365 illustration ======================= -->
+<section class="sec dark" id="d365">
   <div class="wrap">
     <div class="ia-head">
       <div>
-        <span class="label rv"><b>04</b> / THE METHODOLOGY IN ACTION</span>
-        <h2 class="rv">מצורך עסקי לתוצר מקצועי. <em>בשיטת עבודה חדשה.</em></h2>
+        <span class="label rv"><b>05</b> / ILLUSTRATION · <span class="en">DYNAMICS 365</span></span>
+        <h2 class="rv">ממנפים את מה שקיים. <em>לא בונים מאפס.</em></h2>
       </div>
-      <p class="lead rv" style="max-width:440px">כך משתנה מחזור חיי הפיתוח כולו — לא רק כתיבת המסמך. בכל שלב: מה המטרה, מה הבינה מקדמת, ומה נשאר באחריות איש המקצוע.</p>
+      <p class="lead rv" style="max-width:460px">מחזור חיי פיתוח מותאם לארגון, שממנף יכולות קיימות במקום לפתח אותן מחדש. בכל שלב: מה המטרה, מה הבינה מקדמת, ומה נשאר באחריות איש המקצוע.</p>
     </div>
+    <ul class="joins rv" aria-label="מה מתחבר בדוגמה"><span>מחברים:</span><li>היכולות המקצועיות הקיימות של <span class="en">Microsoft</span></li><li>הידע והסטנדרטים של הארגון</li><li>שיטת העבודה של המאפיין והמפתח</li><li>גבולות האחריות והבקרות</li></ul>
     <!-- Stand-alone component: reads window.METHOD_EXAMPLE (examples/*.js) -->
     <div class="ia rv" id="ia">
       <div class="ia-top"><b id="iaTitle"><small id="iaCtx"></small></b><span class="illus" id="iaNote"></span></div>
@@ -390,51 +692,45 @@ h2 em{font-style:normal;color:var(--accent)}
   </div>
 </section>
 
-<!-- ======================= 05 · EXPERIENCE ======================= -->
-<!-- A verified quantitative result (e.g. time saved) can be added to the results list later, once approved for publication. -->
-<section class="sec" id="experience">
-  <div class="wrap ex">
-    <div>
-      <span class="label rv"><b>05</b> / PROVEN IN PRACTICE</span>
-      <h2 class="rv">יישום מוכח <em>בשטח.</em></h2>
-      <p class="lead rv">המתודולוגיה נשענת על ניסיון מעשי בתכנון ובהטמעת תהליכי עבודה מבוססי AI בסביבה ארגונית מורכבת, לצד עשור של ניסיון במערכות מידע ובמערכות ליבה.</p>
-      <p class="ex-quote rv">לא מודל תיאורטי — מתודולוגיה שהתפתחה מתוך עבודה עם תהליכים מקצועיים אמיתיים.</p>
-    </div>
-    <ol class="results rv" aria-label="תוצאות מרכזיות">
-      <li><span>01</span>קיצור משמעותי של זמני העבודה</li>
-      <li><span>02</span>שיפור איכות ואחידות התוצרים</li>
-      <li><span>03</span>הנגשת ידע ומומחיות ארגונית</li>
-      <li><span>04</span><bdi>יצירת בסיס לפיתוח מונחה אפיון (SDD)</bdi></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ======================= 06 · SERVICES ======================= -->
-<section class="sec" id="services" style="background:var(--paper-2)">
+<!-- ======================= EXPERIENCE ======================= -->
+<section class="sec alt" id="experience">
   <div class="wrap">
-    <span class="label rv"><b>06</b> / SERVICES</span>
-    <h2 class="rv">בונים את יכולת ה־AI <em>של הארגון שלכם.</em></h2>
-    <div class="svc">
-      <div class="svc-row rv"><span class="i">01</span><h3>ייעוץ אסטרטגי</h3><p>זיהוי הזדמנויות, בחינת תהליכי העבודה וגיבוש מפת דרכים להטמעת AI.</p><p class="out"><small>תוצר</small>תוכנית פעולה ארגונית</p></div>
-      <div class="svc-row rv"><span class="i">02</span><h3>תכנון מתודולוגיות עבודה</h3><p>הגדרת תהליכים מקצועיים, תוצרים, תחומי אחריות, סטנדרטים ובקרות בעידן ה־AI.</p><p class="out"><small>תוצר</small>מתודולוגיית עבודה מותאמת לארגון</p></div>
-      <div class="svc-row rv"><span class="i">03</span><h3>ארכיטקטורת AI ארגונית</h3><p>תכנון שכבות הידע, מערך היכולות, המומחים הדיגיטליים ומנגנוני הבקרה הנדרשים ליישום המתודולוגיה.</p><p class="out"><small>תוצר</small>ארכיטקטורה ותוכנית יישום</p></div>
-      <div class="svc-row rv"><span class="i">04</span><h3>ליווי מקצועי בהטמעה</h3><p>ליווי הצוותים המקצועיים, תכנון פיילוטים, בחינת תוצרים, מדידת הצלחה ושיפור המתודולוגיה.</p><p class="out"><small>תוצר</small>יכולת ארגונית עצמאית ומתפתחת</p></div>
+    <span class="label rv"><b>06</b> / EXPERIENCE</span>
+    <h2 class="rv">ניסיון במערכות מורכבות. <em>ניסיון בהובלת שינוי.</em></h2>
+    <div class="pillars rv">
+      <div class="pillar"><small>ENTERPRISE SYSTEMS</small><h3>עשור של ניסיון במערכות מידע, בנקאות וביטוח</h3><p>היכרות מעשית עם מערכות ליבה, תהליכים עסקיים מורכבים, ממשקים, פיתוח וניתוח מערכות.</p></div>
+      <div class="pillar"><small>AI METHODOLOGIES</small><h3>ניסיון מעשי בתכנון ובהטמעת מתודולוגיות <span class="en">AI</span></h3><p>הובלת תהליכים מקצועיים הכוללים תכנון שיטות עבודה, ארכיטקטורת ידע, ארכיטקטורת <span class="en">AI</span>, בקרות וליווי אנשי מקצוע.</p></div>
     </div>
-    <p class="svc-close rv">המטרה שלנו אינה ליצור תלות בספק חיצוני, <span>אלא לבנות בארגון יכולת מקצועית עצמאית.</span></p>
+    <p class="close-line ex-close rv">לא רק להכיר את הטכנולוגיה החדשה. <span>להבין את המציאות הארגונית שאליה היא נכנסת.</span></p>
   </div>
 </section>
 
-<!-- ======================= 07 · CONTACT ======================= -->
+<!-- ======================= SERVICES ======================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <span class="label rv"><b>07</b> / SERVICES</span>
+    <h2 class="rv">מתכנון אסטרטגי <em>ליכולת ארגונית.</em></h2>
+    <div class="svc">
+      <div class="svc-row rv"><span class="i">AI STRATEGY</span><h3>אסטרטגיית <span class="en">AI</span> ארגונית</h3><p>מיפוי הזדמנויות, הגדרת יעדים ותכנון מודל העבודה העתידי של הארגון.</p></div>
+      <div class="svc-row rv"><span class="i">METHODOLOGY DESIGN</span><h3>תכנון מתודולוגיות עבודה</h3><p>הגדרת תהליכים, תוצרים, תחומי אחריות, סטנדרטים ובקרות בעידן ה־<span class="en">AI</span>.</p></div>
+      <div class="svc-row rv"><span class="i">AI ARCHITECTURE</span><h3>ארכיטקטורה והתאמת פתרונות</h3><p>בחינת היכולות הקיימות בשוק, תכנון ארכיטקטורת ידע ו־<span class="en">AI</span>, התאמה לארגון והשלמת פערים.</p></div>
+      <div class="svc-row rv"><span class="i">ENTERPRISE ENABLEMENT</span><h3>ליווי מקצועי והטמעה</h3><p>תכנון פיילוטים, ליווי הצוותים המקצועיים, מדידת תוצאות ושיפור מתמשך.</p></div>
+    </div>
+    <p class="close-line svc-close rv">המטרה אינה ליצור תלות בספק חיצוני, <span>אלא לבנות בארגון יכולת מקצועית עצמאית ומתפתחת.</span></p>
+  </div>
+</section>
+
+<!-- ======================= THE NEXT STEP ======================= -->
 <section class="sec dark" id="contact">
   <div class="wrap final">
     <div>
-      <span class="label rv"><b>07</b> / NEXT STEP</span>
+      <span class="label rv"><b>08</b> / THE NEXT STEP</span>
       <h2 class="rv">איך תיראה שיטת העבודה הבאה <em>של הארגון שלכם?</em></h2>
-      <p class="lead rv">בפגישת ייעוץ נבחן את תהליכי העבודה הקיימים, את האתגרים המקצועיים ואת ההזדמנויות לשילוב AI כחלק ממתודולוגיית העבודה הארגונית.</p>
+      <p class="lead rv">בואו נבחן כיצד ניתן למנף את יכולות הבינה המלאכותית, את המומחיות המקצועית ואת הידע שכבר קיים בארגון — ולתכנן את הצעד הבא.</p>
     </div>
     <div class="form rv">
       <form id="lead" novalidate>
-        <h3>תיאום פגישת ייעוץ</h3>
+        <h3>תיאום פגישת היכרות</h3>
         <div class="g2">
           <div class="fld"><label for="f-n">שם <em>*</em></label><input id="f-n" autocomplete="name" required maxlength="80"><span class="err">נא למלא שם</span></div>
           <div class="fld"><label for="f-o">ארגון <em>*</em></label><input id="f-o" autocomplete="organization" required maxlength="100"><span class="err">נא למלא ארגון</span></div>
@@ -445,10 +741,10 @@ h2 em{font-style:normal;color:var(--accent)}
         </div>
         <div class="fld"><label for="f-m">מה תרצו לבחון? <span style="color:#8e968f">(לא חובה)</span></label><textarea id="f-m" maxlength="1500"></textarea></div>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-accent" type="submit" id="send">תיאום פגישת ייעוץ <span aria-hidden="true">↖</span></button>
+        <button class="btn btn-accent" type="submit" id="send">תיאום פגישת היכרות <span aria-hidden="true">↖</span></button>
         <div class="fstat" id="fstat" role="status" aria-live="polite"></div>
       </form>
-      <div class="done" id="done" hidden tabindex="-1"><span class="tk">✓</span><b>הפנייה התקבלה.</b><p id="doneTxt">נחזור אליכם לתיאום פגישת ייעוץ.</p></div>
+      <div class="done" id="done" hidden tabindex="-1"><span class="tk">✓</span><b>הפנייה התקבלה.</b><p id="doneTxt">נחזור אליכם לתיאום פגישת היכרות.</p></div>
     </div>
   </div>
 </section>
@@ -472,18 +768,18 @@ const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const
 $('#yr').textContent=new Date().getFullYear();
 
 /* reveal while scrolling (mobile); on desktop each screen is shown whole */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.rv').forEach(n=>io.observe(n));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv,.anim').forEach(n=>io.observe(n));
 
 /* mobile menu */
 const drawer=$('#drawer'),mb=$('#menuBtn');const closeMenu=()=>{drawer.classList.remove('show');mb.setAttribute('aria-expanded','false')};
 mb.addEventListener('click',()=>{const o=!drawer.classList.contains('show');drawer.classList.toggle('show',o);mb.setAttribute('aria-expanded',String(o))});
 drawer.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 
-/* ---------- 01 hero ring: expertise, AI and organizational knowledge close one ring ---------- */
+/* ---------- the third master: professional, AI and skill close one ring ---------- */
 (function(){
   const svg=$('#ringSvg');const C=260,R=170;
-  const P=[{n:'המומחיות האנושית',e:'HUMAN EXPERTISE',c:'#171a18',a:-90},{n:'יכולות הבינה',e:'AI CAPABILITIES',c:'#8d918a',a:30},{n:'הידע הארגוני',e:'ORGANIZATIONAL KNOWLEDGE',c:'#fc693f',a:150}];
+  const P=[{n:'איש המקצוע',e:'THE PROFESSIONAL',c:'#171a18',a:-90},{n:'AI',e:'ANALYSIS & EXECUTION',c:'#8d918a',a:30},{n:'Skill',e:'EXPERTISE & METHOD',c:'#fc693f',a:150}];
   const pt=(d,r)=>[C+r*Math.cos(d*Math.PI/180),C+r*Math.sin(d*Math.PI/180)];
   const segs=P.map(p=>{const g=el('g',{class:'seg'},svg);const [x0,y0]=pt(p.a-56,R),[x1,y1]=pt(p.a+56,R);
     el('path',{class:'arc',d:`M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}`,stroke:p.c},g);
@@ -491,19 +787,20 @@ drawer.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
     const t=el('text',{x:lx,y:ly,'text-anchor':'middle',class:'lbl',fill:'#171a18'},g);t.textContent=p.n;
     const te=el('text',{x:lx,y:ly+18,'text-anchor':'middle',class:'lbl-en'},g);te.textContent=p.e;
     const [ox,oy]=pt(p.a,46);g.dataset.off=`translate(${ox-C}px,${oy-C}px)`;g.style.transform=reduce?'none':g.dataset.off;return g});
-  el('circle',{cx:C,cy:C,r:100,fill:'#171a18'},svg);
+  el('circle',{cx:C,cy:C,r:98,fill:'#171a18'},svg);
   const m=el('g',{transform:`rotate(-9 ${C} ${C-18})`},svg);el('circle',{cx:C,cy:C-18,r:26,fill:'none',stroke:'#fffdf7','stroke-width':3.4},m);
   const tt=el('text',{x:C,y:C-9,'text-anchor':'middle',fill:'#fffdf7','font-size':25,'font-weight':900,'font-family':'Arial,sans-serif','letter-spacing':'-4'},m);tt.textContent='III';
   el('circle',{cx:C-20,cy:C-41,r:6,fill:'#fc693f',stroke:'#171a18','stroke-width':2},svg);
-  const t1=el('text',{x:C,y:C+36,'text-anchor':'middle',fill:'#fffdf7','font-size':15,'font-weight':800},svg);t1.textContent='שיטת עבודה אחת';
-  const t2=el('text',{x:C,y:C+56,'text-anchor':'middle',fill:'#9aa39b','font-size':10,'font-weight':700,'letter-spacing':'2'},svg);t2.textContent='THE THIRD MASTER';
-  new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();segs.forEach((g,k)=>setTimeout(()=>{g.style.transform='none'},reduce?0:300+k*400))}),{threshold:.3}).observe($('#ring'));
+  const t1=el('text',{x:C,y:C+38,'text-anchor':'middle',fill:'#fffdf7','font-size':12.5,'font-weight':800,'letter-spacing':'2'},svg);t1.textContent='THE THIRD MASTER';
+  const ring=$('#ring'),items=$$('#partners li');
+  const focus=k=>{ring.classList.toggle('dim',k!=null);segs.forEach((g,j)=>g.classList.toggle('on',j===k));items.forEach((li,j)=>li.classList.toggle('on',j===k))};
+  segs.forEach((g,k)=>{g.addEventListener('mouseenter',()=>focus(k));g.addEventListener('mouseleave',()=>focus(null))});
+  items.forEach((li,k)=>{li.addEventListener('mouseenter',()=>focus(k));li.addEventListener('mouseleave',()=>focus(null));li.addEventListener('focus',()=>focus(k));li.addEventListener('blur',()=>focus(null))});
+  // the three parts come together: the ring is complete only when all three are in place
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();segs.forEach((g,k)=>setTimeout(()=>{g.style.transform='none'},reduce?0:300+k*400))}),{threshold:.3}).observe(ring);
 })();
 
-/* ---------- 02 challenge: animate the two paths when shown ---------- */
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.disconnect()}}),{threshold:.3}).observe($('#paths'));
-
-/* ---------- 04 methodology in action: stand-alone, data from window.METHOD_EXAMPLE ---------- */
+/* ---------- Dynamics 365 illustration: stand-alone, data from window.METHOD_EXAMPLE ---------- */
 (function(){
   const X=window.METHOD_EXAMPLE;if(!X)return;const S=X.stages,last=S.length-1;let i=0;
   $('#iaTitle').prepend(X.title);$('#iaCtx').textContent=X.context;$('#iaNote').textContent=X.note;
@@ -528,7 +825,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.cl
   go(0);
 })();
 
-/* ---------- 07 contact (FormSubmit — same mechanism as the main site) ---------- */
+/* ---------- contact (FormSubmit, with a regular form post as fallback for filtered networks) ---------- */
 (function(){
   const TO='hadas@thirdmaster.com',f=$('#lead'),btn=$('#send'),st=$('#fstat');let busy=false;
   const isMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),isPhone=v=>/^[+0-9() \-]{9,20}$/.test(v)&&v.replace(/\D/g,'').length>=9;
@@ -538,7 +835,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.cl
     const bad=R.filter(([id,fn])=>!chk(id,fn));if(bad.length){$('#'+bad[0][0]).focus();st.textContent='נא להשלים את השדות המסומנים.';return}
     if(f.elements._honey.value){fin();return}
     const v=id=>$('#'+id).value.trim();
-    const data={'שם':v('f-n'),'ארגון':v('f-o'),'תפקיד':v('f-r')||'לא צוין','טלפון / מייל':v('f-c'),'מה תרצו לבחון':v('f-m')||'—','מקור':'Enterprise',_subject:'פגישת ייעוץ — The Third Master | Enterprise — '+v('f-o'),_template:'table'};
+    const data={'שם':v('f-n'),'ארגון':v('f-o'),'תפקיד':v('f-r')||'לא צוין','טלפון / מייל':v('f-c'),'מה תרצו לבחון':v('f-m')||'—','מקור':'Enterprise',_subject:'פגישת היכרות — The Third Master | Enterprise — '+v('f-o'),_template:'table'};
     busy=true;btn.disabled=true;const lbl=btn.innerHTML;btn.textContent='שולחים…';
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
     fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
@@ -559,7 +856,8 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.cl
 (function(){
   const desk=matchMedia('(min-width:1001px)');
   const secs=[...document.querySelectorAll('main>section')],ids=secs.map(x=>x.id);
-  const NAMES={home:'ראשי',challenge:'האתגר',methodology:'המתודולוגיה','in-action':'המתודולוגיה בפעולה',experience:'הניסיון שלנו',services:'שירותים',contact:'יצירת קשר'};
+  const NAMES={home:'ראשי',challenge:'האתגר',model:'תפיסת העבודה',lifecycle:'לאורך מחזור החיים',master:'שלושת השותפים',methodology:'המתודולוגיה',leverage:'מינוף יכולות קיימות',case:'מקרה הבוחן',applications:'תחומי היישום',d365:'הדגמה: Dynamics 365',experience:'הניסיון',services:'שירותים',contact:'יצירת קשר'};
+  const NAVOF={lifecycle:'model',master:'model',leverage:'methodology',d365:'applications'};
   secs.forEach((x,k)=>{if(k<secs.length-1){const a=document.createElement('a');a.className='next-link';a.href='#'+ids[k+1];a.textContent='הבא: '+NAMES[ids[k+1]]+' ←';x.appendChild(a)}});
   let cur=-1,lock=0;
   function fit(){if(cur<0||!desk.matches)return;const x=secs[cur],w=x.querySelector(':scope>.wrap');w.style.zoom='';x.style.overflowY='';
@@ -567,10 +865,10 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.cl
     for(let k=0;k<3;k++){const z=parseFloat(w.style.zoom)||1,need=w.getBoundingClientRect().height/z;if(need<=avail+1)break;w.style.zoom=Math.max(.86,avail/need-.004).toFixed(3)}
     if(x.scrollHeight>x.clientHeight+2)x.style.overflowY='auto'}
   let ft;const refit=()=>{cancelAnimationFrame(ft);ft=requestAnimationFrame(fit)};
-  const markNav=id=>$$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  const markNav=id=>{const n=NAVOF[id]||id;$$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+n))};
   function show(i,push){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;cur=i;
     secs.forEach((x,k)=>{x.classList.toggle('active',k===i);x.setAttribute('aria-hidden',String(k!==i))});
-    secs[i].querySelectorAll('.rv,#paths').forEach(n=>n.classList.add('in'));markNav(ids[i]);refit();closeMenu();
+    secs[i].querySelectorAll('.rv,.anim').forEach(n=>n.classList.add('in'));markNav(ids[i]);refit();closeMenu();
     if(push)history.replaceState(null,'','#'+ids[i])}
   function enable(){if(desk.matches){document.documentElement.classList.add('paged');cur=-1;const h=location.hash.slice(1);show(Math.max(0,ids.indexOf(h)),false)}
     else{document.documentElement.classList.remove('paged');secs.forEach(x=>{x.classList.remove('active');x.removeAttribute('aria-hidden');x.style.overflowY='';const w=x.querySelector(':scope>.wrap');if(w)w.style.zoom=''});cur=-1}}
