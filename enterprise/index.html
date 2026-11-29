@@ -95,7 +95,8 @@ h2 em{font-style:normal;color:var(--accent)}
 
 /* ---------- Challenge ---------- */
 .ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center;margin-top:clamp(20px,3.4vh,44px)}
-.ch .lead+.lead{margin-top:14px}
+.ch .lead+.lead{margin-top:clamp(16px,2.6vh,26px)}
+.ch .lead .em{color:var(--ink);font-weight:800}
 .ch-close{margin-top:clamp(24px,4.4vh,56px);border-top:2px solid var(--ink);padding-top:clamp(14px,2.4vh,24px);max-width:none}
 
 /* ---------- Pain points → solutions ---------- */
@@ -103,7 +104,9 @@ h2 em{font-style:normal;color:var(--accent)}
 .prob{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4.5vw,80px);align-items:center}
 .big-h{font-size:clamp(34px,min(4.6vw,7.4vh),78px);line-height:1.06;letter-spacing:-.045em;font-weight:900;margin-top:18px;max-width:none}
 .big-h span{display:block;color:var(--accent)}
-.prob .lead{margin-top:clamp(16px,2.8vh,28px);font-size:clamp(16px,1.25vw,19.5px)}
+.prob-txt{margin-top:clamp(16px,2.8vh,28px)}
+.prob-txt .key{font-size:clamp(19px,1.65vw,26px);font-weight:800;line-height:1.4;letter-spacing:-.02em;border-right:3px solid var(--accent);padding-right:16px;max-width:640px}
+.prob-txt .lead{margin-top:clamp(12px,2vh,18px);font-size:clamp(16px,1.2vw,18.5px)}
 .loopfig svg{width:100%;height:auto;max-width:520px;display:block;margin-inline:auto 0;overflow:visible}
 .loopfig .ring0{fill:none;stroke:#d9d7ce;stroke-width:2}
 .loopfig .ring1{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 10;transform-origin:260px 260px;animation:spin 18s linear infinite}
@@ -115,7 +118,6 @@ h2 em{font-style:normal;color:var(--accent)}
 .loopfig .ctr{fill:var(--ink)}
 .loopfig .c1{font-size:12.5px;font-weight:800;letter-spacing:.18em;fill:#ffb39a}
 .loopfig .c2{font-size:26px;font-weight:900;fill:#fff}
-.prob-close{margin-top:clamp(20px,4vh,48px);border-top:2px solid var(--ink);padding-top:clamp(14px,2.4vh,24px);font-size:clamp(24px,2.7vw,46px)}
 
 /* ---------- The solution: four principles ---------- */
 .sol .big-h{color:#fff}
@@ -413,13 +415,13 @@ h2 em{font-style:normal;color:var(--accent)}
       <span class="brand-txt"><b>המאסטר השלישי<i>.</i></b><small>THE THIRD MASTER / ENTERPRISE</small></span>
     </a>
     <nav class="nav" aria-label="ניווט ראשי">
-      <a href="#challenge">האתגר</a><a href="#pain">מהכאב לפתרון</a><a href="#sdlc">מחזור החיים</a><a href="#expertise">המומחיות שלנו</a><a href="#tech">טכנולוגיות</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#contact">יצירת קשר</a>
+      <a href="#challenge">האתגר</a><a href="#pain">פער ומענה</a><a href="#sdlc">מחזור החיים</a><a href="#expertise">המומחיות שלנו</a><a href="#tech">טכנולוגיות</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#contact">יצירת קשר</a>
     </nav>
     <a class="btn btn-ink" href="#contact"><span class="l-long">תיאום פגישת היכרות</span><span class="l-short">פגישת היכרות</span></a>
     <button class="menu-btn" id="menuBtn" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer">☰</button>
   </div>
   <nav class="drawer" id="drawer" aria-label="ניווט">
-    <a href="#challenge">האתגר</a><a href="#pain">מהכאב לפתרון</a><a href="#sdlc">מחזור החיים</a><a href="#expertise">המומחיות שלנו</a><a href="#tech">טכנולוגיות</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#contact">יצירת קשר</a>
+    <a href="#challenge">האתגר</a><a href="#pain">פער ומענה</a><a href="#sdlc">מחזור החיים</a><a href="#expertise">המומחיות שלנו</a><a href="#tech">טכנולוגיות</a><a href="#case">מקרה בוחן</a><a href="#applications">תחומי יישום</a><a href="#experience">הניסיון</a><a href="#contact">יצירת קשר</a>
   </nav>
 </header>
 
@@ -455,8 +457,8 @@ h2 em{font-style:normal;color:var(--accent)}
     <h2 class="rv">לא כל מה ש־<span class="en">AI</span> מסוגל לבצע, <em>נכון להפקיד בידיו.</em></h2>
     <div class="ch">
       <div class="rv">
-        <p class="lead">בארגוני פיתוח המנהלים מערכות מורכבות, העבודה אינה מסתכמת בכתיבת קוד ובהפקת תוצרים. היא מחייבת הכרעות עסקיות, החלטות ארכיטקטוניות, ניהול סיכונים ואחריות על תקינות המימוש.</p>
-        <p class="lead">כאשר ה־<span class="en">AI</span> מקבל החלטות במקום איש המקצוע, איש המקצוע מוצא את עצמו משקיע זמן יקר בבדיקה, בתיקון ובהשלמה של תוצרים שלא היה שותף לגיבושם.</p>
+        <p class="lead">פיתוח מערכות מורכבות מחייב הרבה מעבר לכתיבת קוד: הכרעות עסקיות וארכיטקטוניות, ניהול סיכונים ואחריות מקצועית.</p>
+        <p class="lead">כאשר ה־<span class="en">AI</span> הופך ממנוע ביצוע למקבל החלטות, <b class="em">נוצר היפוך תפקידים מהותי</b>: איש המקצוע נדחק מעמדת ההובלה וקבלת ההחלטות לעמדת הבקרה והתיקון בדיעבד — ונדרש לשאת באחריות על תוצרים שלא היה שותף לעיצובם.</p>
       </div>
       <div>
         <div class="auth anim" aria-label="יכולות AI מול אחריות מקצועית">
@@ -479,14 +481,13 @@ h2 em{font-style:normal;color:var(--accent)}
     <div class="prob">
       <div>
         <span class="label rv"><b>02</b> / THE PROBLEM</span>
-        <h2 class="big-h rv">הקוד נכתב מהר יותר.<span>אז למה הפרויקט לא מתקדם מהר יותר?</span></h2>
-        <p class="lead rv">היכולת לייצר קוד במהירות כבר קיימת. אבל כאשר ה־<span class="en">AI</span> עובד ללא מפרט מדויק, ללא היכרות עם המערכת וללא החלטות מקצועיות ברורות — הזמן שנחסך במימוש מתבזבז על בדיקות, תיקונים והשלמות.</p>
+        <h2 class="big-h rv">אשליית ההתייעלות</h2>
+        <div class="prob-txt rv"><p class="key">האתגר כיום אינו מהירות כתיבת הקוד, אלא היכולת להבטיח מימוש מדויק, איכותי ומותאם למערכת.</p><p class="lead">עצם השימוש ב־<span class="en">AI</span> בתהליכי הפיתוח אינו מבטיח התייעלות או שיפור בתפוקות.</p><p class="lead">בהיעדר מפרט מובנה, הבנה מעמיקה של ההקשר המערכתי והחלטות מקצועיות ברורות, השימוש ב־<span class="en">AI</span> עלול אף להגדיל את היקף העבודה הנדרשת לבדיקות, לתיקונים ולהשלמות, ובכך לפגוע ביעילות תהליך הפיתוח הכולל.</p></div>
       </div>
       <figure class="loopfig rv" aria-label="מעגל העבודה החוזרת: דרישה חלקית, מימוש מהיר, גילוי פערים, תיקונים חוזרים, חזרה לדרישה — והחיסכון נשחק">
         <svg viewBox="-20 0 560 520" id="loopSvg" direction="ltr" aria-hidden="true"></svg>
       </figure>
     </div>
-    <p class="close-line prob-close rv">האתגר אינו לייצר קוד במהירות, <span>אלא להגיע מהר יותר לתוצר הנכון.</span></p>
   </div>
 </section>
 
@@ -825,7 +826,7 @@ drawer.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 (function(){
   const desk=matchMedia('(min-width:1001px)');
   const secs=[...document.querySelectorAll('main>section')],ids=secs.map(x=>x.id);
-  const NAMES={home:'ראשי',challenge:'האתגר',pain:'הבעיה',solution:'הפתרון',sdlc:'מחזור חיי הפיתוח',expertise:'המומחיות שלנו',tech:'הטכנולוגיה שלכם',dynamics:'דוגמה: Dynamics 365',case:'מקרה הבוחן',applications:'תחומי היישום',experience:'הניסיון',contact:'יצירת קשר'};
+  const NAMES={home:'ראשי',challenge:'האתגר',pain:'פער ומענה',solution:'הפתרון',sdlc:'מחזור חיי הפיתוח',expertise:'המומחיות שלנו',tech:'הטכנולוגיה שלכם',dynamics:'דוגמה: Dynamics 365',case:'מקרה הבוחן',applications:'תחומי היישום',experience:'הניסיון',contact:'יצירת קשר'};
   const NAVOF={dynamics:'tech',solution:'pain'};
   secs.forEach((x,k)=>{if(k<secs.length-1){const a=document.createElement('a');a.className='next-link';a.href='#'+ids[k+1];a.textContent='הבא: '+NAMES[ids[k+1]]+' ←';x.appendChild(a)}});
   let cur=-1,lock=0;
