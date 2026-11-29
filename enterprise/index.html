@@ -810,9 +810,11 @@ drawer.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
     fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
       .then(r=>r.json().catch(()=>({})).then(d=>{if(!r.ok||!(d.success===true||d.success==='true'))throw new Error(d.message||'HTTP '+r.status);return 'ok'}))
-      .catch(()=>frame(data)) // filtered networks may block or rewrite the AJAX call: fall back to a regular form post
+      // same logic as www.thirdmaster.com: fall back to a regular form post only when the browser cannot reach the service
+      .catch(err=>{if(err instanceof TypeError||err.name==='AbortError')return frame(data);throw err})
       .then(h=>fin(h,data))
-      .catch(()=>{st.innerHTML='השליחה לא הצליחה. אפשר <a href="'+mailto(data)+'">לשלוח את הפרטים במייל</a> או לכתוב ל־<a href="mailto:'+TO+'" dir="ltr">'+TO+'</a>'})
+      .catch(err=>{const m=String((err&&err.message)||'');const why=/activat/i.test(m)?'הטופס ממתין להפעלה: נשלח מייל אימות ל־'+TO+' (כדאי לבדוק גם בספאם). ':'';
+        st.innerHTML='השליחה לא הצליחה. '+why+'אפשר <a href="'+mailto(data)+'">לשלוח את הפרטים במייל</a> או לכתוב ל־<a href="mailto:'+TO+'" dir="ltr">'+TO+'</a>'+(m?'<br><small dir="ltr" style="opacity:.7">'+m.replace(/[<>&]/g,'')+'</small>':'')})
       .finally(()=>{clearTimeout(tm);busy=false;btn.disabled=false;btn.innerHTML=lbl})});
   function frame(d){return new Promise(res=>{let fr=$('#fsf');if(!fr){fr=document.createElement('iframe');fr.name='fsf';fr.id='fsf';fr.hidden=true;document.body.appendChild(fr)}
     const fm=document.createElement('form');fm.method='POST';fm.action='https://formsubmit.co/'+TO;fm.target='fsf';fm.hidden=true;
